@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE playlist_tracks pt SET position = r.rn - 1\n             FROM (SELECT id, row_number() OVER (ORDER BY position) AS rn FROM playlist_tracks WHERE playlist_id = $1) r\n             WHERE pt.id = r.id",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bfd658e34cb9cce795668f58d7d2260a2c52453ff1088c699db94907067bdb9d"
+}

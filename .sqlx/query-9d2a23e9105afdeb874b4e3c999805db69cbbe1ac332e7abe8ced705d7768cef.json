@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (\n             SELECT 1 FROM albums al JOIN tracks t ON t.album_id = al.id\n             WHERE al.id = $1 AND al.release_at <= now() AND t.status = 'live'\n           ) AS \"e!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "e!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "9d2a23e9105afdeb874b4e3c999805db69cbbe1ac332e7abe8ced705d7768cef"
+}

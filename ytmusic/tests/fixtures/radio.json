@@ -1,0 +1,562 @@
+{
+ "responseContext": {
+  "visitorData": "pengunjung%3D%3D"
+ },
+ "contents": {
+  "singleColumnMusicWatchNextResultsRenderer": {
+   "tabbedRenderer": {
+    "watchNextTabbedResultsRenderer": {
+     "tabs": [
+      {
+       "tabRenderer": {
+        "title": "Berikutnya",
+        "content": {
+         "musicQueueRenderer": {
+          "content": {
+           "playlistPanelRenderer": {
+            "contents": [
+             {
+              "playlistPanelVideoRenderer": {
+               "title": {
+                "runs": [
+                 {
+                  "text": "Membasuh (feat. Rara Sekar)"
+                 }
+                ]
+               },
+               "longBylineText": {
+                "runs": [
+                 {
+                  "text": "Hindia",
+                  "navigationEndpoint": {
+                   "browseEndpoint": {
+                    "browseId": "UCzhVLh7xVyH3MpqO_KY6SYg",
+                    "browseEndpointContextSupportedConfigs": {
+                     "browseEndpointContextMusicConfig": {
+                      "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                     }
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "text": " • "
+                 },
+                 {
+                  "text": "Menari Dengan Bayangan",
+                  "navigationEndpoint": {
+                   "browseEndpoint": {
+                    "browseId": "MPREb_TwQKomxWcNC",
+                    "browseEndpointContextSupportedConfigs": {
+                     "browseEndpointContextMusicConfig": {
+                      "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                     }
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "text": " • "
+                 },
+                 {
+                  "text": "2019"
+                 }
+                ]
+               },
+               "thumbnail": {
+                "thumbnails": [
+                 {
+                  "url": "https://yt3.googleusercontent.com/7oX7kccOMbD9v7SqDbSwHHoLQogdM1QWPyfSaeCUD9FMFj8pJK9dXYdR7bM8hH9S8bGWH2IXnLFtuGdx=w544-h544-l90-rj",
+                  "width": 544,
+                  "height": 544
+                 }
+                ]
+               },
+               "lengthText": {
+                "runs": [
+                 {
+                  "text": "6.14"
+                 }
+                ]
+               },
+               "selected": true,
+               "navigationEndpoint": {
+                "watchEndpoint": {
+                 "videoId": "zGZ0gKWQc7s",
+                 "playlistId": "RDAMVMzGZ0gKWQc7s",
+                 "index": 0,
+                 "params": "OAHyAQIIAQ%3D%3D",
+                 "watchEndpointMusicSupportedConfigs": {
+                  "watchEndpointMusicConfig": {
+                   "hasPersistentPlaylistPanel": true,
+                   "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                  }
+                 }
+                }
+               },
+               "videoId": "zGZ0gKWQc7s",
+               "shortBylineText": {
+                "runs": [
+                 {
+                  "text": "Hindia"
+                 }
+                ]
+               }
+              }
+             },
+             {
+              "playlistPanelVideoRenderer": {
+               "title": {
+                "runs": [
+                 {
+                  "text": "Evakuasi"
+                 }
+                ]
+               },
+               "longBylineText": {
+                "runs": [
+                 {
+                  "text": "Hindia",
+                  "navigationEndpoint": {
+                   "browseEndpoint": {
+                    "browseId": "UCzhVLh7xVyH3MpqO_KY6SYg",
+                    "browseEndpointContextSupportedConfigs": {
+                     "browseEndpointContextMusicConfig": {
+                      "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                     }
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "text": " • "
+                 },
+                 {
+                  "text": "Menari Dengan Bayangan",
+                  "navigationEndpoint": {
+                   "browseEndpoint": {
+                    "browseId": "MPREb_TwQKomxWcNC",
+                    "browseEndpointContextSupportedConfigs": {
+                     "browseEndpointContextMusicConfig": {
+                      "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                     }
+                    }
+                   }
+                  }
+                 },
+                 {
+                  "text": " • "
+                 },
+                 {
+                  "text": "2019"
+                 }
+                ]
+               },
+               "thumbnail": {
+                "thumbnails": [
+                 {
+                  "url": "https://yt3.googleusercontent.com/7oX7kccOMbD9v7SqDbSwHHoLQogdM1QWPyfSaeCUD9FMFj8pJK9dXYdR7bM8hH9S8bGWH2IXnLFtuGdx=w544-h544-l90-rj",
+                  "width": 544,
+                  "height": 544
+                 }
+                ]
+               },
+               "lengthText": {
+                "runs": [
+                 {
+                  "text": "3.28"
+                 }
+                ]
+               },
+               "selected": false,
+               "navigationEndpoint": {
+                "watchEndpoint": {
+                 "videoId": "9t00D7BGTps",
+                 "playlistId": "RDAMVMzGZ0gKWQc7s",
+                 "index": 1,
+                 "params": "OAHyAQIIAQ%3D%3D",
+                 "watchEndpointMusicSupportedConfigs": {
+                  "watchEndpointMusicConfig": {
+                   "hasPersistentPlaylistPanel": true,
+                   "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                  }
+                 }
+                }
+               },
+               "videoId": "9t00D7BGTps",
+               "shortBylineText": {
+                "runs": [
+                 {
+                  "text": "Hindia"
+                 }
+                ]
+               }
+              }
+             }
+            ],
+            "playlistId": "RDAMVMzGZ0gKWQc7s",
+            "isInfinite": true,
+            "continuations": [
+             {
+              "nextRadioContinuationData": {
+               "continuation": "lanjutan-radio"
+              }
+             }
+            ],
+            "numItemsToShow": 25,
+            "shuffleToggleButton": {}
+           }
+          },
+          "hack": true,
+          "musicQueueConfig": {},
+          "header": {
+           "musicQueueHeaderRenderer": {
+            "title": {
+             "runs": [
+              {
+               "text": "Diputar dari"
+              }
+             ]
+            },
+            "subtitle": {
+             "runs": [
+              {
+               "text": "Mix Membasuh"
+              }
+             ]
+            },
+            "buttons": [
+             {
+              "chipCloudChipRenderer": {
+               "text": {
+                "runs": [
+                 {
+                  "text": "Simpan"
+                 }
+                ]
+               },
+               "navigationEndpoint": {
+                "modalEndpoint": {
+                 "modal": {
+                  "modalWithTitleAndButtonRenderer": {
+                   "title": {
+                    "runs": [
+                     {
+                      "text": "Simpan untuk nanti"
+                     }
+                    ]
+                   },
+                   "content": {
+                    "runs": [
+                     {
+                      "text": "Buat playlist dan bagikan setelah login"
+                     }
+                    ]
+                   },
+                   "button": {
+                    "buttonRenderer": {
+                     "isDisabled": false,
+                     "text": {
+                      "runs": [
+                       {
+                        "text": "Login"
+                       }
+                      ]
+                     },
+                     "navigationEndpoint": {}
+                    }
+                   }
+                  }
+                 }
+                },
+                "saveQueueToPlaylistCommand": {}
+               },
+               "icon": {
+                "iconType": "ADD_TO_PLAYLIST"
+               },
+               "isSelected": false
+              }
+             }
+            ]
+           }
+          }
+         }
+        }
+       }
+      },
+      {
+       "tabRenderer": {
+        "endpoint": {
+         "browseEndpoint": {
+          "browseId": "MPLYt_TwQKomxWcNC-11",
+          "browseEndpointContextSupportedConfigs": {
+           "browseEndpointContextMusicConfig": {
+            "pageType": "MUSIC_PAGE_TYPE_TRACK_LYRICS"
+           }
+          }
+         }
+        },
+        "title": "Lirik"
+       }
+      },
+      {
+       "tabRenderer": {
+        "title": "Komentar",
+        "content": {
+         "sectionListRenderer": {
+          "continuations": [
+           {
+            "reloadContinuationData": {
+             "continuation": "lanjutan-radio"
+            }
+           }
+          ]
+         }
+        }
+       }
+      },
+      {
+       "tabRenderer": {
+        "endpoint": {
+         "browseEndpoint": {
+          "browseId": "MPTRt_TwQKomxWcNC-11",
+          "browseEndpointContextSupportedConfigs": {
+           "browseEndpointContextMusicConfig": {
+            "pageType": "MUSIC_PAGE_TYPE_TRACK_RELATED"
+           }
+          }
+         }
+        },
+        "title": "Terkait"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "currentVideoEndpoint": {
+  "watchEndpoint": {
+   "videoId": "zGZ0gKWQc7s",
+   "playlistId": "RDAMVMzGZ0gKWQc7s",
+   "index": 0
+  }
+ },
+ "playerOverlays": {
+  "playerOverlayRenderer": {
+   "actions": [
+    {
+     "likeButtonRenderer": {
+      "target": {
+       "videoId": "zGZ0gKWQc7s"
+      },
+      "likeStatus": "INDIFFERENT",
+      "likesAllowed": true,
+      "dislikeNavigationEndpoint": {
+       "modalEndpoint": {
+        "modal": {
+         "modalWithTitleAndButtonRenderer": {
+          "title": {
+           "runs": [
+            {
+             "text": "Tidak suka lagu ini?"
+            }
+           ]
+          },
+          "content": {
+           "runs": [
+            {
+             "text": "Dapatkan rekomendasi yang lebih sesuai setelah login"
+            }
+           ]
+          },
+          "button": {
+           "buttonRenderer": {
+            "isDisabled": false,
+            "text": {
+             "runs": [
+              {
+               "text": "Login"
+              }
+             ]
+            },
+            "navigationEndpoint": {}
+           }
+          }
+         }
+        }
+       }
+      },
+      "likeCommand": {
+       "modalEndpoint": {
+        "modal": {
+         "modalWithTitleAndButtonRenderer": {
+          "title": {
+           "runs": [
+            {
+             "text": "Sukai lagu ini"
+            }
+           ]
+          },
+          "content": {
+           "runs": [
+            {
+             "text": "Buat rekomendasi lebih sesuai dan simpan musik setelah login"
+            }
+           ]
+          },
+          "button": {
+           "buttonRenderer": {
+            "isDisabled": false,
+            "text": {
+             "runs": [
+              {
+               "text": "Login"
+              }
+             ]
+            },
+            "navigationEndpoint": {}
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "browserMediaSession": {
+    "browserMediaSessionRenderer": {
+     "album": {
+      "runs": [
+       {
+        "text": "Menari Dengan Bayangan"
+       }
+      ]
+     },
+     "thumbnailDetails": {
+      "thumbnails": [
+       {
+        "url": "https://yt3.googleusercontent.com/7oX7kccOMbD9v7SqDbSwHHoLQogdM1QWPyfSaeCUD9FMFj8pJK9dXYdR7bM8hH9S8bGWH2IXnLFtuGdx=w544-h544-l90-rj",
+        "width": 544,
+        "height": 544
+       }
+      ]
+     }
+    }
+   }
+  }
+ },
+ "videoReporting": {
+  "reportFormModalRenderer": {
+   "optionsSupportedRenderers": {
+    "optionsRenderer": {
+     "items": [
+      {
+       "optionSelectableItemRenderer": {
+        "text": {
+         "runs": [
+          {
+           "text": "Konten seksual"
+          }
+         ]
+        },
+        "submitEndpoint": {
+         "flagEndpoint": {
+          "flagAction": "EAciDwoLekdaMGdLV1FjN3NQBTILekdaMGdLV1FjN3OQASyYAQGoAQM%3D"
+         }
+        }
+       }
+      },
+      {
+       "optionSelectableItemRenderer": {
+        "text": {
+         "runs": [
+          {
+           "text": "Konten kekerasan atau menjijikkan"
+          }
+         ]
+        },
+        "submitEndpoint": {
+         "flagEndpoint": {
+          "flagAction": "EAciDwoLekdaMGdLV1FjN3NQBTILekdaMGdLV1FjN3OQATaYAQGoAQM%3D"
+         }
+        }
+       }
+      }
+     ]
+    }
+   },
+   "title": {
+    "runs": [
+     {
+      "text": "Laporkan video"
+     }
+    ]
+   },
+   "submitButton": {
+    "buttonRenderer": {
+     "isDisabled": true,
+     "text": {
+      "runs": [
+       {
+        "text": "Laporkan"
+       }
+      ]
+     }
+    }
+   },
+   "cancelButton": {
+    "buttonRenderer": {
+     "isDisabled": false,
+     "text": {
+      "runs": [
+       {
+        "text": "Batal"
+       }
+      ]
+     }
+    }
+   },
+   "footer": {
+    "runs": [
+     {
+      "text": "Jika Anda pemilik hak cipta video ini dan meyakini bahwa video tersebut telah diupload tanpa izin, ikuti "
+     },
+     {
+      "text": "petunjuk berikut",
+      "navigationEndpoint": {
+       "urlEndpoint": {
+        "url": "//support.google.com/youtube/answer/2807622?hl=id"
+       }
+      }
+     },
+     {
+      "text": " untuk mengirimkan pemberitahuan pelanggaran hak cipta."
+     }
+    ]
+   }
+  }
+ },
+ "queueContextParams": "CAIaEVJEQU1WTXpHWjBnS1dRYzdzIIWe8M-k35gDMgt6R1owZ0tXUWM3czoQNTZCNDRGNkQxMDU1N0NDNkIRUkRBTVZNekdaMGdLV1FjN3NQAVoECAAQAWIAcAF4AQ==",
+ "frameworkUpdates": {
+  "entityBatchUpdate": {
+   "mutations": [
+    {
+     "entityKey": "EihtdXNpY19wbGF5X25leHRfdmlzaWJsZV9zdGF0ZV9lbnRpdHlfa2V5ILMCKAE%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "booleanEntity": {
+       "key": "EihtdXNpY19wbGF5X25leHRfdmlzaWJsZV9zdGF0ZV9lbnRpdHlfa2V5ILMCKAE%3D",
+       "value": true
+      }
+     }
+    }
+   ],
+   "timestamp": {
+    "seconds": "1797676982",
+    "nanos": 952993632
+   }
+  }
+ }
+}

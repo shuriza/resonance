@@ -1,0 +1,101 @@
+# Rilis: dorong tag `v*`. Installer desktop dan APK diunggah ke draf GitHub Release.
+#
+# Yang perlu diisi di pengaturan repo:
+#   Variabel VITE_API_URL: alamat server API produksi.
+#   Rahasia ANDROID_KEYSTORE (base64), ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD: untuk menandatangani APK.
+#   Rahasia APPLE_*: untuk menandatangani dan notarisasi macOS (https://v2.tauri.app/distribute/sign/macos/).
+# Tanpa rahasia itu, installer tetap jadi tetapi tidak bertanda tangan, dan APK dilewati.
+name: Rilis
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  VITE_API_URL: ${{ vars.VITE_API_URL }}
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, args: '' }
+          - { os: macos-latest, args: '--target universal-apple-darwin' }
+          - { os: ubuntu-22.04, args: '' }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: test -n "$VITE_API_URL" || (echo "Variabel VITE_API_URL belum diisi"; exit 1)
+        shell: bash
+      - uses: pnpm/action-setup@v6
+        with: { version: 11 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@1.95
+        with:
+          targets: wasm32-unknown-unknown${{ runner.os == 'macOS' && ', aarch64-apple-darwin, x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y cmake libasound2-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter nada-app build:wasm
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        with:
+          projectPath: app
+          tagName: ${{ github.ref_name }}
+          releaseName: Nada ${{ github.ref_name }}
+          releaseDraft: true
+          args: ${{ matrix.args }} -- --profile release-app
+
+  android:
+    needs: desktop
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+    steps:
+      - if: env.ANDROID_KEYSTORE == ''
+        run: echo "::notice::ANDROID_KEYSTORE belum diisi, APK dilewati"
+      - if: env.ANDROID_KEYSTORE != ''
+        uses: actions/checkout@v7
+      - if: env.ANDROID_KEYSTORE != ''
+        uses: pnpm/action-setup@v6
+        with: { version: 11 }
+      - if: env.ANDROID_KEYSTORE != ''
+        uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - if: env.ANDROID_KEYSTORE != ''
+        uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - if: env.ANDROID_KEYSTORE != ''
+        uses: android-actions/setup-android@v4
+      - if: env.ANDROID_KEYSTORE != ''
+        uses: dtolnay/rust-toolchain@1.95
+        with: { targets: 'wasm32-unknown-unknown, aarch64-linux-android, armv7-linux-androideabi' }
+      - if: env.ANDROID_KEYSTORE != ''
+        name: Bangun dan tanda tangani APK
+        env:
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sdkmanager "ndk;27.0.12077973"
+          export NDK_HOME="$ANDROID_HOME/ndk/27.0.12077973"
+          echo "$ANDROID_KEYSTORE" | base64 -d > "$RUNNER_TEMP/nada.jks"
+          printf 'storeFile=%s\nkeyAlias=%s\npassword=%s\n' "$RUNNER_TEMP/nada.jks" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" \
+            > app/src-tauri/gen/android/keystore.properties
+          pnpm install --frozen-lockfile
+          pnpm --filter nada-app build:wasm
+          pnpm tauri android build --apk --split-per-abi --target aarch64 --target armv7
+          gh release upload "$GITHUB_REF_NAME" app/src-tauri/gen/android/app/build/outputs/apk/*/release/*.apk --clobber

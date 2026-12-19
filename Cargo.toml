@@ -1,0 +1,76 @@
+[package]
+name = "nada-vercel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "catalog"
+path = "api/catalog.rs"
+
+[dependencies]
+nada-server = { path = "server" }
+nada-infra = { workspace = true }
+tokio = { workspace = true }
+tower = "0.5"
+vercel_runtime = { version = "2.4.1", features = ["axum"] }
+
+[workspace]
+resolver = "3"
+members = ["core", "infra", "ytmusic", "server", "worker", "app/src-tauri", "app/src-tauri/media"]
+default-members = [".", "core", "infra", "ytmusic", "server", "worker"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "UNLICENSED"
+repository = "https://github.com/shuriza/nada"
+
+[workspace.dependencies]
+nada-core = { path = "core", default-features = false }
+nada-infra = { path = "infra" }
+nada-ytmusic = { path = "ytmusic" }
+
+anyhow = "1.0.105"
+thiserror = "2.0.21"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+time = { version = "0.3.55", features = ["serde", "formatting", "parsing", "macros"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter", "fmt", "json"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "signal", "fs", "process", "sync", "time", "io-util", "net"] }
+futures = "0.3.34"
+bytes = "1"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "stream", "query", "rustls", "http2"] }
+hmac = "0.13.0"
+sha2 = "0.11.3"
+base64 = "0.23.1"
+hex = "0.4"
+rand = "0.10.5"
+url = "2.5"
+percent-encoding = "2.3"
+redis = { version = "1.8.5", default-features = false, features = ["aio", "tokio-comp", "connection-manager", "script"] }
+meilisearch-sdk = "0.33.1"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-webpki", "postgres", "macros", "migrate", "uuid", "time", "json"] }
+tempfile = "3"
+socket2 = "0.6"
+opentelemetry = { version = "0.33.1", default-features = false, features = ["trace"] }
+opentelemetry_sdk = { version = "0.33.1", default-features = false, features = ["trace"] }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["http-proto", "reqwest-blocking-client", "trace"] }
+tracing-opentelemetry = { version = "0.34.0", default-features = false }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+opt-level = 3
+
+# Installer desktop wajib < 15 MB (PRD): profil khusus aplikasi Tauri.
+[profile.release-app]
+inherits = "release"
+opt-level = "s"
+lto = true
+panic = "abort"

@@ -1,0 +1,26 @@
+[package]
+name = "nada-worker"
+description = "Worker latar belakang Nada: transcoding HLS dengan FFmpeg, sidik jari audio, sampul, pembersihan storage."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+nada-infra = { workspace = true }
+
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+time = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+bytes = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+redis = { workspace = true }
+sqlx = { workspace = true }
+tempfile = { workspace = true }
+dotenvy = "0.15.7"

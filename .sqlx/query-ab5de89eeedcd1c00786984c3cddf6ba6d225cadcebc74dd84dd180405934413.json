@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(DISTINCT t.id) AS \"n!\" FROM tracks t JOIN albums al ON al.id = t.album_id\n           WHERE t.id = ANY($1) AND t.status = 'live' AND al.release_at <= now()",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "ab5de89eeedcd1c00786984c3cddf6ba6d225cadcebc74dd84dd180405934413"
+}

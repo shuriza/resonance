@@ -1,0 +1,265 @@
+{
+ "responseContext": {
+  "visitorData": "pengunjung%3D%3D"
+ },
+ "queueDatas": [
+  {
+   "content": {
+    "playlistPanelVideoRenderer": {
+     "title": {
+      "runs": [
+       {
+        "text": "Membasuh (feat. Rara Sekar)"
+       }
+      ]
+     },
+     "longBylineText": {
+      "runs": [
+       {
+        "text": "Hindia",
+        "navigationEndpoint": {
+         "browseEndpoint": {
+          "browseId": "UCzhVLh7xVyH3MpqO_KY6SYg",
+          "browseEndpointContextSupportedConfigs": {
+           "browseEndpointContextMusicConfig": {
+            "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+           }
+          }
+         }
+        }
+       },
+       {
+        "text": " • "
+       },
+       {
+        "text": "Menari Dengan Bayangan",
+        "navigationEndpoint": {
+         "browseEndpoint": {
+          "browseId": "MPREb_TwQKomxWcNC",
+          "browseEndpointContextSupportedConfigs": {
+           "browseEndpointContextMusicConfig": {
+            "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+           }
+          }
+         }
+        }
+       },
+       {
+        "text": " • "
+       },
+       {
+        "text": "2019"
+       }
+      ]
+     },
+     "thumbnail": {
+      "thumbnails": [
+       {
+        "url": "https://yt3.googleusercontent.com/7oX7kccOMbD9v7SqDbSwHHoLQogdM1QWPyfSaeCUD9FMFj8pJK9dXYdR7bM8hH9S8bGWH2IXnLFtuGdx=w544-h544-l90-rj",
+        "width": 544,
+        "height": 544
+       }
+      ]
+     },
+     "lengthText": {
+      "runs": [
+       {
+        "text": "6.14"
+       }
+      ]
+     },
+     "selected": false,
+     "navigationEndpoint": {
+      "watchEndpoint": {
+       "videoId": "zGZ0gKWQc7s",
+       "params": "OAHyAQIIAQ%3D%3D",
+       "watchEndpointMusicSupportedConfigs": {
+        "watchEndpointMusicConfig": {
+         "hasPersistentPlaylistPanel": true,
+         "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+        }
+       }
+      }
+     },
+     "videoId": "zGZ0gKWQc7s",
+     "shortBylineText": {
+      "runs": [
+       {
+        "text": "Hindia"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "content": {
+    "playlistPanelVideoRenderer": {
+     "title": {
+      "runs": [
+       {
+        "text": "Teh Hijau"
+       }
+      ]
+     },
+     "longBylineText": {
+      "runs": [
+       {
+        "text": "Tulus",
+        "navigationEndpoint": {
+         "browseEndpoint": {
+          "browseId": "UC_DHlXllTSMB8pTC38_leFg",
+          "browseEndpointContextSupportedConfigs": {
+           "browseEndpointContextMusicConfig": {
+            "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+           }
+          }
+         }
+        }
+       },
+       {
+        "text": " • "
+       },
+       {
+        "text": "Teh Hijau",
+        "navigationEndpoint": {
+         "browseEndpoint": {
+          "browseId": "MPREb_RVAbNZdUasD",
+          "browseEndpointContextSupportedConfigs": {
+           "browseEndpointContextMusicConfig": {
+            "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+           }
+          }
+         }
+        }
+       },
+       {
+        "text": " • "
+       },
+       {
+        "text": "2026"
+       }
+      ]
+     },
+     "thumbnail": {
+      "thumbnails": [
+       {
+        "url": "https://yt3.googleusercontent.com/xrGDyYO3umAVFdsdyIM2G451xiAxCD6haJkCQel6TQlqE-XsEUCGsj_Q5Er4YjFpjWqv-_Ze-VaPPL0j=w544-h544-l90-rj",
+        "width": 544,
+        "height": 544
+       }
+      ]
+     },
+     "lengthText": {
+      "runs": [
+       {
+        "text": "3.33"
+       }
+      ]
+     },
+     "selected": false,
+     "navigationEndpoint": {
+      "watchEndpoint": {
+       "videoId": "5F28ye50-Kc",
+       "params": "OAHyAQIIAQ%3D%3D",
+       "watchEndpointMusicSupportedConfigs": {
+        "watchEndpointMusicConfig": {
+         "hasPersistentPlaylistPanel": true,
+         "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+        }
+       }
+      }
+     },
+     "videoId": "5F28ye50-Kc",
+     "shortBylineText": {
+      "runs": [
+       {
+        "text": "Tulus"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "content": {
+    "playlistPanelVideoRenderer": {
+     "title": {
+      "runs": [
+       {
+        "text": "Kita usahakan rumah itu"
+       }
+      ]
+     },
+     "longBylineText": {
+      "runs": [
+       {
+        "text": "Sal Priadi",
+        "navigationEndpoint": {
+         "browseEndpoint": {
+          "browseId": "UCs1Iq1CQQDwTUUUtVhXmK6g",
+          "browseEndpointContextSupportedConfigs": {
+           "browseEndpointContextMusicConfig": {
+            "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+           }
+          }
+         }
+        }
+       },
+       {
+        "text": " • "
+       },
+       {
+        "text": "93 jt x ditonton"
+       },
+       {
+        "text": " • "
+       },
+       {
+        "text": "151 rb suka"
+       }
+      ]
+     },
+     "thumbnail": {
+      "thumbnails": [
+       {
+        "url": "https://i.ytimg.com/vi/7SqNVv98e8Q/hq720.jpg?sqp=-oaymwEKCNUGEN8DIABIWg&rs=AMzJL3kNgc1eZSc2eeWDbdv6qkWDV-3Htg",
+        "width": 853,
+        "height": 479
+       }
+      ]
+     },
+     "lengthText": {
+      "runs": [
+       {
+        "text": "3.32"
+       }
+      ]
+     },
+     "selected": false,
+     "navigationEndpoint": {
+      "watchEndpoint": {
+       "videoId": "7SqNVv98e8Q",
+       "params": "OAHyAQIIAQ%3D%3D",
+       "watchEndpointMusicSupportedConfigs": {
+        "watchEndpointMusicConfig": {
+         "hasPersistentPlaylistPanel": true,
+         "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
+        }
+       }
+      }
+     },
+     "videoId": "7SqNVv98e8Q",
+     "shortBylineText": {
+      "runs": [
+       {
+        "text": "Sal Priadi"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "queueContextParams": "WgIgAXgB"
+}

@@ -1,0 +1,5456 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Nada API",
+    "description": "API aplikasi musik Nada. Semua path berawalan `/v1`. Galat berbentuk `{ \"error\": { \"code\", \"message\" } }`; klien menerjemahkan `code` ke bahasa pengguna.",
+    "license": {
+      "name": "UNLICENSED",
+      "identifier": "UNLICENSED"
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/v1/admin/reports": {
+      "get": {
+        "tags": [
+          "moderation"
+        ],
+        "operationId": "list_reports",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "`open` (bawaan), `dismissed`, `actioned`, atau `all`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReportDto"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/admin/reports/{id}/resolve": {
+      "post": {
+        "tags": [
+          "moderation"
+        ],
+        "operationId": "resolve_report",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/albums/{id}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "operationId": "get_album",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AlbumDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/artist/profile": {
+      "get": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "get_profile",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistProfileDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "create_profile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateArtistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistProfileDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "update_profile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateArtistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/artist/releases": {
+      "get": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "list_releases",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ReleaseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "create_release",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReleaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/artist/releases/{id}": {
+      "get": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "get_release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "delete_release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "update_release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReleaseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleaseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/artist/stats": {
+      "get": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "stats",
+        "parameters": [
+          {
+            "name": "days",
+            "in": "query",
+            "description": "Rentang hari ke belakang: bawaan 28, maksimal 365.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistStats"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/artist/uploads": {
+      "post": {
+        "tags": [
+          "artist"
+        ],
+        "operationId": "create_upload",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUploadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadTicket"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/artists/{id}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "operationId": "get_artist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArtistDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Email atau password salah (`invalid_credentials`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "logout",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Sesi dicabut"
+          }
+        }
+      }
+    },
+    "/v1/auth/oauth/providers": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "providers",
+        "responses": {
+          "200": {
+            "description": "Penyedia yang dikonfigurasi di server ini",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthProviders"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/oauth/token": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "exchange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Kode salah, sudah dipakai, atau kedaluwarsa (`invalid_code`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/oauth/{provider}": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "oauth_login",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "description": "`google` atau `apple`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OAuthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "ID token tidak valid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Email sudah dipakai akun lain yang belum ditautkan (`account_exists`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/oauth/{provider}/callback": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "callback_get",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Kembali ke aplikasi dengan `code` atau `error`"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "callback_post",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/CallbackParams"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "303": {
+            "description": "Kembali ke aplikasi dengan `code` atau `error`"
+          }
+        }
+      }
+    },
+    "/v1/auth/oauth/{provider}/start": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "start",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "description": "`google` atau `apple`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "redirect_uri",
+            "in": "query",
+            "description": "Tempat aplikasi menerima kode: halaman `/masuk/selesai` di origin web terdaftar atau di\n`http://127.0.0.1:<port>`, atau `id.nada.player://masuk` di ponsel.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code_challenge",
+            "in": "query",
+            "description": "`base64url(sha256(code_verifier))` milik aplikasi.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "description": "Nilai acak dari aplikasi, dikembalikan apa adanya.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Diteruskan ke layar masuk penyedia"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Penyedia belum dikonfigurasi (`oauth_not_configured`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "refresh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokensDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Refresh token tidak valid, kedaluwarsa, atau sudah dipakai",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/auth/register": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "operationId": "register",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Email sudah terdaftar (`email_taken`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/browse/new-releases": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "operationId": "new_releases",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Bawaan 20, maksimal 50.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AlbumSummary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/features": {
+      "get": {
+        "tags": [
+          "server"
+        ],
+        "operationId": "features",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Features"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hls/{id}/{file}": {
+      "get": {
+        "tags": [
+          "stream"
+        ],
+        "operationId": "hls_playlist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "file",
+            "in": "path",
+            "description": "`master.m3u8`, `low.m3u8`, `normal.m3u8`, atau `high.m3u8`",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "exp",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "sig",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Playlist HLS",
+            "content": {
+              "application/vnd.apple.mpegurl": {}
+            }
+          },
+          "403": {
+            "description": "Tanda tangan salah atau kedaluwarsa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "get_me",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "delete_me",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteMeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Akun dan seluruh datanya dihapus"
+          },
+          "403": {
+            "description": "Password salah",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "update_me",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/albums": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "list_saved_albums",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Bawaan 50, maksimal 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_AlbumSummary"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/albums/{album_id}": {
+      "put": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "save_album",
+        "parameters": [
+          {
+            "name": "album_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "unsave_album",
+        "parameters": [
+          {
+            "name": "album_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/devices": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "list_devices",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DeviceDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/devices/{device_id}": {
+      "put": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "register_device",
+        "parameters": [
+          {
+            "name": "device_id",
+            "in": "path",
+            "description": "UUID yang dibuat klien sekali per instalasi",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDeviceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {}
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/export": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "export_me",
+        "responses": {
+          "200": {
+            "description": "Seluruh data pribadi pengguna dalam JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DataExport"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/likes": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "list_likes",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Bawaan 50, maksimal 100.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_TrackDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/likes/{track_id}": {
+      "put": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "like_track",
+        "parameters": [
+          {
+            "name": "track_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "unlike_track",
+        "parameters": [
+          {
+            "name": "track_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {}
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/me/recent": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "operationId": "recently_played",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TrackDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/playlists": {
+      "get": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "list_playlists",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlaylistSummary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "create_playlist",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePlaylistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/playlists/{id}": {
+      "get": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "get_playlist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "delete_playlist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "update_playlist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePlaylistRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/playlists/{id}/tracks": {
+      "post": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "add_tracks",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddTracksRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/playlists/{id}/tracks/move": {
+      "post": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "move_entry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveEntryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/playlists/{id}/tracks/{entry_id}": {
+      "delete": {
+        "tags": [
+          "playlists"
+        ],
+        "operationId": "remove_entry",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "entry_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaylistDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/reports": {
+      "post": {
+        "tags": [
+          "moderation"
+        ],
+        "operationId": "create_report",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateReportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Per jenis hasil. Bawaan 10, maksimal 30.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tracks/{id}": {
+      "get": {
+        "tags": [
+          "catalog"
+        ],
+        "operationId": "get_track",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrackDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/tracks/{id}/plays": {
+      "post": {
+        "tags": [
+          "catalog"
+        ],
+        "operationId": "record_play",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlayRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {},
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/tracks/{id}/stream": {
+      "get": {
+        "tags": [
+          "stream"
+        ],
+        "summary": "Rilis yang sudah tayang bisa diputar tanpa akun.",
+        "operationId": "stream_url",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "quality",
+            "in": "query",
+            "description": "`auto` (bawaan, adaptif), `low` (hemat data), `normal`, atau `high`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "description": "`hls` (bawaan) atau `file` (satu berkas fMP4 AAC untuk pemutar desktop).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "inline",
+            "in": "query",
+            "description": "Sertakan isi playlist di jawaban (`playlists`), supaya pemutar tidak perlu dua permintaan lagi\nsebelum mengambil audio.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StreamResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Lagu masih diproses (`not_ready`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/v1/yt/albums/{id}": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "album",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtAlbum"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/artists/{id}": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "artist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtArtist"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/browse/{id}": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "browse",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "`id` dari `more` sebuah rak",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "params",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtBrowse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/charts": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "summary": "Tangga lagu negara `gl`; `ZZ` untuk seluruh dunia.",
+        "operationId": "charts",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtCharts"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/genres": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "genres",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/YtGenreGroup"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/home": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "home",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "params",
+            "in": "query",
+            "description": "Saringan suasana dari `chips`.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "next",
+            "in": "query",
+            "description": "`next` dari jawaban sebelumnya.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtHome"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/playlist-more": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "playlist_more",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "next",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtPlaylistMore"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/playlists/{id}": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "playlist",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtPlaylist"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Playlist pribadi (`private_playlist`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/radio/{id}": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "radio",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "ID video atau playlist",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtRadio"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/related/{id}": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "related",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtBrowse"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/resolve": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "resolve",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "description": "Tautan YouTube tanpa ID, misalnya `https://music.youtube.com/@nama`.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtResolved"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/search": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filter",
+            "in": "query",
+            "description": "Kosong untuk semua jenis hasil.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "songs",
+                "videos",
+                "albums",
+                "artists",
+                "playlists"
+              ]
+            }
+          },
+          {
+            "name": "next",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtSearch"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/suggest": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "suggest",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/YtSuggestions"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/yt/tracks": {
+      "get": {
+        "tags": [
+          "youtube"
+        ],
+        "operationId": "tracks",
+        "parameters": [
+          {
+            "name": "hl",
+            "in": "query",
+            "description": "Bahasa teks.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "id",
+                "en"
+              ]
+            }
+          },
+          {
+            "name": "gl",
+            "in": "query",
+            "description": "Negara dua huruf. Menentukan isi rak dan lagu yang tersedia.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ids",
+            "in": "query",
+            "description": "ID video dipisah koma, maksimal 50.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/YtTrack"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddTracksRequest": {
+        "type": "object",
+        "required": [
+          "trackIds"
+        ],
+        "properties": {
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Posisi sisip (0 = paling atas). Bawaan: di akhir."
+          },
+          "trackIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      },
+      "AlbumDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AlbumSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "tracks",
+              "durationMs",
+              "saved"
+            ],
+            "properties": {
+              "durationMs": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "saved": {
+                "type": "boolean"
+              },
+              "tracks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TrackDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AlbumRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "coverUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "AlbumSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "albumType",
+          "releaseAt",
+          "artist"
+        ],
+        "properties": {
+          "albumType": {
+            "type": "string",
+            "description": "`single`, `ep`, atau `album`."
+          },
+          "artist": {
+            "$ref": "#/components/schemas/ArtistRef"
+          },
+          "coverUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "releaseAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "ArtistDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ArtistSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "bio",
+              "albums",
+              "topTracks"
+            ],
+            "properties": {
+              "albums": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/AlbumSummary"
+                }
+              },
+              "bio": {
+                "type": "string"
+              },
+              "topTracks": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/TrackDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ArtistProfileDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "bio",
+          "verified",
+          "createdAt"
+        ],
+        "properties": {
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "bio": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ArtistRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ArtistStats": {
+        "type": "object",
+        "required": [
+          "days",
+          "totalPlays",
+          "uniqueListeners",
+          "totalPlayedMs",
+          "playsByDay",
+          "topTracks",
+          "countries"
+        ],
+        "properties": {
+          "countries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountryCount"
+            }
+          },
+          "days": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "playsByDay": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DayCount"
+            },
+            "description": "Satu entri per hari, termasuk hari tanpa pemutaran."
+          },
+          "topTracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackCount"
+            }
+          },
+          "totalPlayedMs": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "totalPlays": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "uniqueListeners": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ArtistSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "verified"
+        ],
+        "properties": {
+          "avatarUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AuthResponse": {
+        "type": "object",
+        "required": [
+          "user",
+          "tokens"
+        ],
+        "properties": {
+          "tokens": {
+            "$ref": "#/components/schemas/TokensDto"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserDto"
+          }
+        }
+      },
+      "CallbackParams": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string"
+          },
+          "user": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "JSON dari Apple berisi nama, hanya pada login pertama."
+          }
+        }
+      },
+      "CountryCount": {
+        "type": "object",
+        "required": [
+          "country",
+          "plays"
+        ],
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "Kode negara ISO 3166-1 alpha-2."
+          },
+          "plays": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CreateArtistRequest": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "bio": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "CreatePlaylistRequest": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "CreateReleaseRequest": {
+        "type": "object",
+        "required": [
+          "title",
+          "albumType",
+          "tracks",
+          "rightsConfirmed"
+        ],
+        "properties": {
+          "albumType": {
+            "type": "string",
+            "description": "`single`, `ep`, atau `album`."
+          },
+          "coverUploadId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "releaseAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Jadwal rilis. Bawaan: segera setelah semua lagu selesai diproses."
+          },
+          "rightsConfirmed": {
+            "type": "boolean",
+            "description": "Musisi menyatakan memiliki hak atas rekaman dan lagu serta memberi izin streaming\nnon-eksklusif. Wajib `true`."
+          },
+          "title": {
+            "type": "string"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseTrackInput"
+            }
+          }
+        }
+      },
+      "CreateReportRequest": {
+        "type": "object",
+        "required": [
+          "targetType",
+          "targetId",
+          "reason",
+          "details"
+        ],
+        "properties": {
+          "contactEmail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Wajib bila pelapor tidak masuk, agar tim bisa menghubungi pemegang hak."
+          },
+          "details": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "`copyright`, `explicit_unlabeled`, `abuse`, atau `other`."
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetType": {
+            "type": "string",
+            "description": "`track`, `album`, `artist`, atau `playlist`."
+          }
+        }
+      },
+      "CreateUploadRequest": {
+        "type": "object",
+        "required": [
+          "kind",
+          "contentType",
+          "fileName",
+          "sizeBytes"
+        ],
+        "properties": {
+          "contentType": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "description": "`audio` atau `artwork`."
+          },
+          "sizeBytes": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "DataExport": {
+        "type": "object",
+        "required": [
+          "exportedAt",
+          "profile",
+          "playlists",
+          "likes",
+          "savedAlbums",
+          "plays",
+          "devices"
+        ],
+        "properties": {
+          "artist": {},
+          "devices": {
+            "type": "array",
+            "items": {}
+          },
+          "exportedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "likes": {
+            "type": "array",
+            "items": {}
+          },
+          "playlists": {
+            "type": "array",
+            "items": {}
+          },
+          "plays": {
+            "type": "array",
+            "items": {}
+          },
+          "profile": {
+            "$ref": "#/components/schemas/UserDto"
+          },
+          "savedAlbums": {
+            "type": "array",
+            "items": {}
+          }
+        }
+      },
+      "DayCount": {
+        "type": "object",
+        "required": [
+          "date",
+          "plays"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Tanggal (WIB) dalam format `YYYY-MM-DD`."
+          },
+          "plays": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "DeleteMeRequest": {
+        "type": "object",
+        "properties": {
+          "password": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Wajib untuk akun yang punya password."
+          }
+        }
+      },
+      "DeviceDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "platform",
+          "name",
+          "lastSeen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "lastSeen": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "name": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string"
+          }
+        }
+      },
+      "ErrorBody": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        }
+      },
+      "ErrorDetail": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Kode stabil, misalnya `invalid_credentials` atau `not_found`."
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "ExchangeRequest": {
+        "type": "object",
+        "required": [
+          "code",
+          "codeVerifier"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "codeVerifier": {
+            "type": "string"
+          }
+        }
+      },
+      "Features": {
+        "type": "object",
+        "description": "Yang tersedia di server ini. UI menyembunyikan bagian yang tidak ada.",
+        "required": [
+          "accounts"
+        ],
+        "properties": {
+          "accounts": {
+            "type": "boolean",
+            "description": "Akun, studio musisi, dan sinkronisasi antarperangkat. Tidak ada tanpa database."
+          }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "MoveEntryRequest": {
+        "type": "object",
+        "required": [
+          "from",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "to": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "OAuthProviders": {
+        "type": "object",
+        "required": [
+          "google",
+          "apple"
+        ],
+        "properties": {
+          "apple": {
+            "type": "boolean"
+          },
+          "google": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OAuthRequest": {
+        "type": "object",
+        "required": [
+          "idToken"
+        ],
+        "properties": {
+          "idToken": {
+            "type": "string"
+          },
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Apple hanya memberi nama ke aplikasi pada login pertama, jadi klien meneruskannya."
+          },
+          "nonce": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "OwnerRef": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "Page_AlbumSummary": {
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "albumType",
+                "releaseAt",
+                "artist"
+              ],
+              "properties": {
+                "albumType": {
+                  "type": "string",
+                  "description": "`single`, `ep`, atau `album`."
+                },
+                "artist": {
+                  "$ref": "#/components/schemas/ArtistRef"
+                },
+                "coverUrl": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "releaseAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "title": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Page_TrackDto": {
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "explicit",
+                "trackNumber",
+                "artist",
+                "album",
+                "liked"
+              ],
+              "properties": {
+                "album": {
+                  "$ref": "#/components/schemas/AlbumRef"
+                },
+                "artist": {
+                  "$ref": "#/components/schemas/ArtistRef"
+                },
+                "durationMs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "format": "int32"
+                },
+                "explicit": {
+                  "type": "boolean"
+                },
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "liked": {
+                  "type": "boolean",
+                  "description": "`true` bila pengguna yang masuk menyukai lagu ini."
+                },
+                "title": {
+                  "type": "string"
+                },
+                "trackNumber": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            }
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "offset": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PlayRequest": {
+        "type": "object",
+        "required": [
+          "playedMs",
+          "platform"
+        ],
+        "properties": {
+          "platform": {
+            "type": "string",
+            "description": "`web`, `windows`, `macos`, `linux`, `android`, atau `ios`."
+          },
+          "playedMs": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Lama lagu benar-benar diputar, dalam milidetik."
+          },
+          "startedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Waktu mulai putar. Bawaan: sekarang dikurangi `playedMs`."
+          }
+        }
+      },
+      "PlaylistDto": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/PlaylistSummary"
+          },
+          {
+            "type": "object",
+            "required": [
+              "entries"
+            ],
+            "properties": {
+              "entries": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PlaylistEntryDto"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "PlaylistEntryDto": {
+        "type": "object",
+        "required": [
+          "entryId",
+          "position",
+          "addedAt",
+          "track"
+        ],
+        "properties": {
+          "addedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "entryId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "track": {
+            "$ref": "#/components/schemas/TrackDto"
+          }
+        }
+      },
+      "PlaylistSummary": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "isPublic",
+          "owner",
+          "trackCount",
+          "coverUrls",
+          "updatedAt"
+        ],
+        "properties": {
+          "coverUrls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Hingga empat sampul dari lagu pertama untuk mosaik."
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "isPublic": {
+            "type": "boolean"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/OwnerRef"
+          },
+          "title": {
+            "type": "string"
+          },
+          "trackCount": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "RefreshRequest": {
+        "type": "object",
+        "required": [
+          "refreshToken"
+        ],
+        "properties": {
+          "refreshToken": {
+            "type": "string"
+          }
+        }
+      },
+      "RegisterDeviceRequest": {
+        "type": "object",
+        "required": [
+          "platform",
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "platform": {
+            "type": "string",
+            "description": "`web`, `windows`, `macos`, `linux`, `android`, atau `ios`."
+          },
+          "pushToken": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "name"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "`id` (bawaan) atau `en`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "ReleaseDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "albumType",
+          "releaseAt",
+          "coverPending",
+          "createdAt",
+          "tracks"
+        ],
+        "properties": {
+          "albumType": {
+            "type": "string"
+          },
+          "coverPending": {
+            "type": "boolean",
+            "description": "Sampul sudah diunggah tetapi masih diproses."
+          },
+          "coverUrl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "releaseAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReleaseTrackDto"
+            }
+          }
+        }
+      },
+      "ReleaseTrackDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "trackNumber",
+          "status",
+          "explicit"
+        ],
+        "properties": {
+          "durationMs": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "explicit": {
+            "type": "boolean"
+          },
+          "failureReason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "isrc": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "`processing`, `live`, `failed`, atau `blocked`."
+          },
+          "title": {
+            "type": "string"
+          },
+          "trackNumber": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "ReleaseTrackInput": {
+        "type": "object",
+        "required": [
+          "title",
+          "audioUploadId"
+        ],
+        "properties": {
+          "audioUploadId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "explicit": {
+            "type": "boolean"
+          },
+          "isrc": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "ReportCreated": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ReportDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "targetType",
+          "targetId",
+          "reason",
+          "details",
+          "status",
+          "createdAt"
+        ],
+        "properties": {
+          "contactEmail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "details": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "resolutionNote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "resolvedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "status": {
+            "type": "string"
+          },
+          "targetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "targetLabel": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Judul atau nama target saat ini, bila masih ada."
+          },
+          "targetType": {
+            "type": "string"
+          }
+        }
+      },
+      "ResolveReportRequest": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "`dismiss` atau `takedown`."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": [
+          "tracks",
+          "artists",
+          "albums",
+          "playlists",
+          "engine"
+        ],
+        "properties": {
+          "albums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AlbumSummary"
+            }
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArtistSummary"
+            }
+          },
+          "engine": {
+            "type": "string",
+            "description": "`meilisearch` atau `postgres`."
+          },
+          "playlists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaylistSummary"
+            }
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TrackDto"
+            }
+          }
+        }
+      },
+      "StreamResponse": {
+        "type": "object",
+        "required": [
+          "url",
+          "expiresAt",
+          "format",
+          "quality"
+        ],
+        "properties": {
+          "codec": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Codec berkas untuk `format=file`, misalnya `aac`."
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "format": {
+            "type": "string"
+          },
+          "playlists": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Untuk `inline=true`: isi playlist menurut namanya (`master.m3u8`, `low.m3u8`, ...). Segmennya\nsudah berupa URL bertanda tangan; master merujuk varian dengan nama di peta ini.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "quality": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "TokensDto": {
+        "type": "object",
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "expiresIn",
+          "tokenType"
+        ],
+        "properties": {
+          "accessToken": {
+            "type": "string"
+          },
+          "expiresIn": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Umur access token dalam detik.",
+            "minimum": 0
+          },
+          "refreshToken": {
+            "type": "string"
+          },
+          "tokenType": {
+            "type": "string"
+          }
+        }
+      },
+      "TrackCount": {
+        "type": "object",
+        "required": [
+          "trackId",
+          "title",
+          "plays"
+        ],
+        "properties": {
+          "plays": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "title": {
+            "type": "string"
+          },
+          "trackId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TrackDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "explicit",
+          "trackNumber",
+          "artist",
+          "album",
+          "liked"
+        ],
+        "properties": {
+          "album": {
+            "$ref": "#/components/schemas/AlbumRef"
+          },
+          "artist": {
+            "$ref": "#/components/schemas/ArtistRef"
+          },
+          "durationMs": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "explicit": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "liked": {
+            "type": "boolean",
+            "description": "`true` bila pengguna yang masuk menyukai lagu ini."
+          },
+          "title": {
+            "type": "string"
+          },
+          "trackNumber": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "UpdateArtistRequest": {
+        "type": "object",
+        "properties": {
+          "avatarUploadId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "Id unggahan gambar (jenis `artwork`) untuk foto profil."
+          },
+          "bio": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "UpdateMeRequest": {
+        "type": "object",
+        "properties": {
+          "locale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "UpdatePlaylistRequest": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "isPublic": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "UpdateReleaseRequest": {
+        "type": "object",
+        "properties": {
+          "releaseAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "UploadTicket": {
+        "type": "object",
+        "required": [
+          "uploadId",
+          "url",
+          "method",
+          "headers",
+          "expiresAt"
+        ],
+        "properties": {
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "headers": {
+            "type": "object",
+            "description": "Header yang wajib dikirim bersama `PUT`.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "method": {
+            "type": "string"
+          },
+          "uploadId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string",
+            "description": "URL presigned untuk `PUT` berisi berkas mentah."
+          }
+        }
+      },
+      "UserDto": {
+        "type": "object",
+        "required": [
+          "id",
+          "email",
+          "name",
+          "role",
+          "plan",
+          "locale",
+          "hasPassword",
+          "createdAt"
+        ],
+        "properties": {
+          "artistId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "email": {
+            "type": "string"
+          },
+          "hasPassword": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "locale": {
+            "type": "string",
+            "description": "`id` atau `en`."
+          },
+          "name": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string",
+            "description": "`free` atau `premium`."
+          },
+          "role": {
+            "type": "string",
+            "description": "`listener`, `artist`, atau `admin`."
+          }
+        }
+      },
+      "YtAlbum": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "artists",
+          "tracks",
+          "shelves"
+        ],
+        "properties": {
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtLink"
+            }
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "\"Album • 2024\"."
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "playlistId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Playlist berisi rekaman audio album ini."
+          },
+          "shelves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtShelf"
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            }
+          }
+        }
+      },
+      "YtAlbumCard": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "artists",
+          "explicit"
+        ],
+        "properties": {
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtLink"
+            }
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "\"Single • 2026\" dan sejenisnya, tanpa nama artis."
+          },
+          "explicit": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "YtArtist": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "topTracks",
+          "shelves"
+        ],
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "\"11,6 jt audiens bulanan\"."
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "shelves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtShelf"
+            }
+          },
+          "topTracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            }
+          },
+          "topTracksId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Playlist berisi semua lagu teratas."
+          }
+        }
+      },
+      "YtArtistCard": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "rank": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Peringkat di tangga lagu.",
+            "minimum": 0
+          },
+          "trend": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/YtTrend"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "YtBrowse": {
+        "type": "object",
+        "description": "Halaman berisi rak saja: genre, rilis baru, diskografi.",
+        "required": [
+          "title",
+          "shelves"
+        ],
+        "properties": {
+          "shelves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtShelf"
+            }
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "YtCharts": {
+        "type": "object",
+        "required": [
+          "countries",
+          "shelves"
+        ],
+        "properties": {
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kode negara yang punya tangga lagu. `ZZ` berarti dunia."
+          },
+          "shelves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtShelf"
+            },
+            "description": "Tangga lagu, playlist per genre, dan artis teratas."
+          }
+        }
+      },
+      "YtChip": {
+        "type": "object",
+        "description": "Saringan suasana di beranda (\"Bersantai\", \"Fokus\").",
+        "required": [
+          "title",
+          "params"
+        ],
+        "properties": {
+          "params": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "YtGenre": {
+        "type": "object",
+        "required": [
+          "title",
+          "params"
+        ],
+        "properties": {
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Warna penanda dari YouTube Music, `#rrggbb`."
+          },
+          "params": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "YtGenreGroup": {
+        "type": "object",
+        "required": [
+          "title",
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtGenre"
+            }
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "YtHome": {
+        "type": "object",
+        "required": [
+          "chips",
+          "shelves"
+        ],
+        "properties": {
+          "chips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtChip"
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Kirim kembali sebagai `next` untuk rak berikutnya."
+          },
+          "shelves": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtShelf"
+            }
+          }
+        }
+      },
+      "YtItem": {
+        "oneOf": [
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/YtTrack"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "track"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/YtAlbumCard"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "album"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/YtPlaylistCard"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "playlist"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/YtArtistCard"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type"
+                ],
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "artist"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "YtLink": {
+        "type": "object",
+        "description": "Artis atau pemilik playlist. `id` kosong bila YouTube Music tidak menautkan namanya.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "YtMore": {
+        "type": "object",
+        "description": "Halaman \"lihat semua\" milik sebuah rak.",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "params": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "YtPlaylist": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "tracks",
+          "unavailable"
+        ],
+        "properties": {
+          "albumId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Halaman album, bila playlist ini sebenarnya sebuah album."
+          },
+          "author": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/YtLink"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "\"504 rb x ditonton • 19 lagu • 1 jam, 20 menit\"."
+          },
+          "id": {
+            "type": "string"
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            }
+          },
+          "unavailable": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Lagu di halaman ini yang masih tercatat tetapi sudah tidak bisa diputar.",
+            "minimum": 0
+          }
+        }
+      },
+      "YtPlaylistCard": {
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "detail": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "description": "ID playlist tanpa awalan `VL`."
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "YtPlaylistMore": {
+        "type": "object",
+        "description": "Sambungan playlist panjang; satu halaman berisi sekitar 100 lagu.",
+        "required": [
+          "tracks",
+          "unavailable"
+        ],
+        "properties": {
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            }
+          },
+          "unavailable": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0
+          }
+        }
+      },
+      "YtRadio": {
+        "type": "object",
+        "description": "Lagu yang diminta di urutan pertama, disusul lagu serupa.",
+        "required": [
+          "tracks"
+        ],
+        "properties": {
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            }
+          }
+        }
+      },
+      "YtResolved": {
+        "type": "object",
+        "description": "Tujuan sebuah tautan yang tidak bisa dikenali dari bentuknya, misalnya `/@nama`.",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          }
+        }
+      },
+      "YtSearch": {
+        "type": "object",
+        "required": [
+          "tracks",
+          "videos",
+          "albums",
+          "artists",
+          "playlists"
+        ],
+        "properties": {
+          "albums": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtAlbumCard"
+            }
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtArtistCard"
+            }
+          },
+          "next": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "playlists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtPlaylistCard"
+            }
+          },
+          "top": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/YtTopResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            }
+          }
+        }
+      },
+      "YtShelf": {
+        "type": "object",
+        "required": [
+          "title",
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtItem"
+            }
+          },
+          "more": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/YtMore"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "subtitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      },
+      "YtSuggestions": {
+        "type": "object",
+        "required": [
+          "queries",
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtItem"
+            }
+          },
+          "queries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "YtTopResult": {
+        "type": "object",
+        "required": [
+          "item",
+          "tracks"
+        ],
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/YtItem"
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtTrack"
+            },
+            "description": "Beberapa lagu populer bila hasil teratasnya artis."
+          }
+        }
+      },
+      "YtTrack": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "artists",
+          "video",
+          "explicit"
+        ],
+        "properties": {
+          "album": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/YtLink"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "artists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/YtLink"
+            }
+          },
+          "durationMs": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "minimum": 0
+          },
+          "explicit": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string",
+            "description": "ID video YouTube."
+          },
+          "image": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plays": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Jumlah putar sebagai teks sesuai bahasa, misalnya \"227 jt pemutaran\"."
+          },
+          "title": {
+            "type": "string"
+          },
+          "video": {
+            "type": "boolean",
+            "description": "Video musik atau unggahan biasa, bukan rekaman audio."
+          }
+        }
+      },
+      "YtTrend": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down",
+          "same"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "auth",
+      "description": "Daftar, masuk, token"
+    },
+    {
+      "name": "me",
+      "description": "Data milik pengguna, ekspor dan hapus akun"
+    },
+    {
+      "name": "catalog",
+      "description": "Lagu, album, artis"
+    },
+    {
+      "name": "stream",
+      "description": "URL streaming bertanda tangan"
+    },
+    {
+      "name": "playlists",
+      "description": "Playlist"
+    },
+    {
+      "name": "search",
+      "description": "Pencarian"
+    },
+    {
+      "name": "artist",
+      "description": "Studio musisi: unggah, rilis, statistik"
+    },
+    {
+      "name": "moderation",
+      "description": "Laporan pelanggaran dan takedown"
+    },
+    {
+      "name": "youtube",
+      "description": "Katalog YouTube Music, tanpa akun"
+    },
+    {
+      "name": "server",
+      "description": "Kemampuan server ini"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET role = 'admin' WHERE id = $1 AND role <> 'admin'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c5590f45613c3f06b828fc787c6bea51624198fdfdaa9a35ff57e7646c4eddf5"
+}

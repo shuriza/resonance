@@ -1,0 +1,30 @@
+{
+	"name": "nada",
+	"private": true,
+	"description": "Monorepo Nada: aplikasi klien (app) dan backend Rust (core, infra, server, worker).",
+	"scripts": {
+		"services": "node scripts/services.mjs",
+		"server": "cargo run -p nada-server",
+		"worker": "cargo run -p nada-worker",
+		"seed": "node scripts/seed.mjs",
+		"dev": "pnpm --filter nada-app dev",
+		"build": "pnpm --filter nada-app build",
+		"package:vercel": "node scripts/package-vercel.mjs",
+		"check": "pnpm --filter nada-app check",
+		"test": "pnpm --filter nada-app test",
+		"tauri": "pnpm --filter nada-app tauri"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^11.7.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "^24.14.0",
+			"onFail": "download"
+		}
+	},
+	"devDependencies": {}
+}

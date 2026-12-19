@@ -1,0 +1,66 @@
+{
+ "responseContext": {
+  "visitorData": "pengunjung%3D%3D"
+ },
+ "contents": {
+  "singleColumnBrowseResultsRenderer": {
+   "tabs": [
+    {
+     "tabRenderer": {
+      "selected": true,
+      "content": {
+       "sectionListRenderer": {
+        "contents": [
+         {
+          "itemSectionRenderer": {
+           "contents": [
+            {
+             "messageRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Mencari lagu yang Anda sukai?"
+                }
+               ]
+              },
+              "icon": {
+               "iconType": "LIKE"
+              },
+              "button": {
+               "buttonRenderer": {
+                "isDisabled": false,
+                "text": {
+                 "runs": [
+                  {
+                   "text": "Login"
+                  }
+                 ]
+                },
+                "navigationEndpoint": {}
+               }
+              },
+              "subtext": {
+               "messageSubtextRenderer": {
+                "text": {
+                 "runs": [
+                  {
+                   "text": "Login untuk mendengarkan lagu yang kamu sukai"
+                  }
+                 ]
+                }
+               }
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

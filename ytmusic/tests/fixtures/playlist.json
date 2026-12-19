@@ -1,0 +1,562 @@
+{
+ "responseContext": {
+  "visitorData": "pengunjung%3D%3D"
+ },
+ "contents": {
+  "twoColumnBrowseResultsRenderer": {
+   "secondaryContents": {
+    "sectionListRenderer": {
+     "contents": [
+      {
+       "musicPlaylistShelfRenderer": {
+        "playlistId": "PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2",
+        "header": {
+         "musicSideAlignedItemRenderer": {
+          "startItems": [
+           {
+            "sortFilterSubMenuRenderer": {
+             "subMenuItems": [
+              {
+               "title": "Suara terbanyak",
+               "selected": false,
+               "navigationEndpoint": {
+                "executeEntityCommand": {
+                 "commandEntityKey": "ElNtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX1RPUF9WT1RFRCDxAigB"
+                }
+               }
+              },
+              {
+               "title": "Pengurutan default",
+               "selected": true,
+               "navigationEndpoint": {
+                "executeEntityCommand": {
+                 "commandEntityKey": "ElFtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX05PX1NPUlQg8QIoAQ%3D%3D"
+                }
+               }
+              },
+              {
+               "title": "Terbaru dulu",
+               "selected": false,
+               "navigationEndpoint": {
+                "executeEntityCommand": {
+                 "commandEntityKey": "ElZtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX05FV0VTVF9BRERFRCDxAigB"
+                }
+               }
+              },
+              {
+               "title": "Terlama dulu",
+               "selected": false,
+               "navigationEndpoint": {
+                "executeEntityCommand": {
+                 "commandEntityKey": "ElZtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX09MREVTVF9BRERFRCDxAigB"
+                }
+               }
+              },
+              {
+               "title": "Judul",
+               "selected": false,
+               "navigationEndpoint": {
+                "executeEntityCommand": {
+                 "commandEntityKey": "ElNtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX0FfWl9USVRMRSDxAigB"
+                }
+               }
+              },
+              {
+               "title": "Artis",
+               "selected": false,
+               "navigationEndpoint": {
+                "executeEntityCommand": {
+                 "commandEntityKey": "ElRtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX0FfWl9BUlRJU1Qg8QIoAQ%3D%3D"
+                }
+               }
+              },
+              {
+               "title": "Album",
+               "selected": false,
+               "navigationEndpoint": {
+                "executeEntityCommand": {
+                 "commandEntityKey": "ElVtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX0FfWl9SRUxFQVNFIPECKAE%3D"
+                }
+               }
+              }
+             ],
+             "title": "Urutkan",
+             "icon": {
+              "iconType": "SORT"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "contents": [
+         {
+          "musicResponsiveListItemRenderer": {
+           "thumbnail": {
+            "musicThumbnailRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://yt3.googleusercontent.com/CBg6RQLC1hR3ZCGqgQDiWvGh2-5R9twudiew3i7Hiid9O4DBY2Tn-JZwOpt6Q27zx3w9p_Nyv8hRKaA=w120-h120-l90-rj",
+                "width": 120,
+                "height": 120
+               }
+              ]
+             }
+            }
+           },
+           "overlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchEndpoint": {
+                 "videoId": "ROpMZ3ieD6U",
+                 "playlistId": "PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2",
+                 "watchEndpointMusicSupportedConfigs": {
+                  "watchEndpointMusicConfig": {
+                   "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                  }
+                 }
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           },
+           "flexColumns": [
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Semua Orang Pernah Sakit Hati",
+                 "navigationEndpoint": {
+                  "watchEndpoint": {
+                   "videoId": "ROpMZ3ieD6U",
+                   "playlistId": "PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2",
+                   "watchEndpointMusicSupportedConfigs": {
+                    "watchEndpointMusicConfig": {
+                     "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Lomba Sihir",
+                 "navigationEndpoint": {
+                  "browseEndpoint": {
+                   "browseId": "UCIYSf85Ujq7aMhI5CXdU3Rw",
+                   "browseEndpointContextSupportedConfigs": {
+                    "browseEndpointContextMusicConfig": {
+                     "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Selamat Datang di Ujung Dunia",
+                 "navigationEndpoint": {
+                  "browseEndpoint": {
+                   "browseId": "MPREb_WXoXOJww9lF",
+                   "browseEndpointContextSupportedConfigs": {
+                    "browseEndpointContextMusicConfig": {
+                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "fixedColumns": [
+            {
+             "musicResponsiveListItemFixedColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "3.21"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "playlistItemData": {
+            "videoId": "ROpMZ3ieD6U",
+            "voteSortValue": 1694989901
+           }
+          }
+         },
+         {
+          "musicResponsiveListItemRenderer": {
+           "thumbnail": {
+            "musicThumbnailRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://yt3.googleusercontent.com/JZ0rxwzvdnCp3wsBK9T46cAvwZuymBP-qmCsv5oEgrirRxb6drUyYBRxSk9ff0jqo11L_0wIx1xN8enc1Q=w120-h120-l90-rj",
+                "width": 120,
+                "height": 120
+               }
+              ]
+             }
+            }
+           },
+           "overlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchEndpoint": {
+                 "videoId": "wURgTjatUs4",
+                 "playlistId": "PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2",
+                 "params": "ogMLRmVFU3BMUWtVWnM%3D",
+                 "watchEndpointMusicSupportedConfigs": {
+                  "watchEndpointMusicConfig": {
+                   "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                  }
+                 }
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           },
+           "flexColumns": [
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Ribuan Memori",
+                 "navigationEndpoint": {
+                  "watchEndpoint": {
+                   "videoId": "wURgTjatUs4",
+                   "playlistId": "PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2",
+                   "params": "ogMLRmVFU3BMUWtVWnM%3D",
+                   "watchEndpointMusicSupportedConfigs": {
+                    "watchEndpointMusicConfig": {
+                     "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Lomba Sihir",
+                 "navigationEndpoint": {
+                  "browseEndpoint": {
+                   "browseId": "UCIYSf85Ujq7aMhI5CXdU3Rw",
+                   "browseEndpointContextSupportedConfigs": {
+                    "browseEndpointContextMusicConfig": {
+                     "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Ribuan Memori",
+                 "navigationEndpoint": {
+                  "browseEndpoint": {
+                   "browseId": "MPREb_xWvSP2F3Fro",
+                   "browseEndpointContextSupportedConfigs": {
+                    "browseEndpointContextMusicConfig": {
+                     "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "fixedColumns": [
+            {
+             "musicResponsiveListItemFixedColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "4.15"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "playlistItemData": {
+            "videoId": "wURgTjatUs4",
+            "voteSortValue": 1694989906
+           }
+          }
+         }
+        ],
+        "collapsedItemCount": 19
+       }
+      }
+     ],
+     "continuations": [
+      {
+       "nextContinuationData": {
+        "continuation": "lanjutan-playlist"
+       }
+      }
+     ]
+    }
+   },
+   "tabs": [
+    {
+     "tabRenderer": {
+      "content": {
+       "sectionListRenderer": {
+        "contents": [
+         {
+          "musicResponsiveHeaderRenderer": {
+           "thumbnail": {
+            "musicThumbnailRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://yt3.googleusercontent.com/xHD-vXypa4IYdPccyifF91bufpQ0gCS_AY8VBwudPkkY033707eWTLUjf-NcsWJ9bZTMeaW8LQ=s1200",
+                "width": 1200,
+                "height": 1200
+               }
+              ]
+             }
+            }
+           },
+           "buttons": [
+            {},
+            {
+             "musicPlayButtonRenderer": {
+              "playNavigationEndpoint": {
+               "watchEndpoint": {
+                "videoId": "ROpMZ3ieD6U",
+                "playlistId": "PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2",
+                "params": "wAEB",
+                "watchEndpointMusicSupportedConfigs": {
+                 "watchEndpointMusicConfig": {
+                  "musicVideoType": "MUSIC_VIDEO_TYPE_ATV"
+                 }
+                }
+               }
+              }
+             }
+            },
+            {}
+           ],
+           "title": {
+            "runs": [
+             {
+              "text": "Hindia, Feast, Lomba Sihir"
+             }
+            ]
+           },
+           "subtitle": {
+            "runs": [
+             {
+              "text": "Playlist"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "2026"
+             }
+            ]
+           },
+           "secondSubtitle": {
+            "runs": [
+             {
+              "text": "504 rb x ditonton"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "19 lagu"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "1 jam, 20 menit"
+             }
+            ]
+           },
+           "facepile": {
+            "avatarStackViewModel": {
+             "avatars": [
+              {
+               "avatarViewModel": {
+                "image": {
+                 "sources": [
+                  {
+                   "url": "https://yt3.ggpht.com/ytc/AIdro_nhoOi8Lhcr7w0l0Ur6N0ern1n6gqe49p8sDZDsXjKezsAllwS3frRAi1p45L_qVDrCfQ=s48-c-k-c0x00000000-no-cc-rj-rp"
+                  }
+                 ],
+                 "processor": {
+                  "borderImageProcessor": {
+                   "circular": true
+                  }
+                 }
+                },
+                "avatarImageSize": "AVATAR_SIZE_XS"
+               }
+              }
+             ],
+             "text": {
+              "content": "RADITYA MHS ULM"
+             },
+             "rendererContext": {
+              "accessibilityContext": {
+               "label": "RADITYA MHS ULM"
+              },
+              "commandContext": {
+               "onTap": {
+                "innertubeCommand": {
+                 "browseEndpoint": {
+                  "browseId": "UCC46fFBPPFJF7S9I8tcAeMA",
+                  "browseEndpointContextSupportedConfigs": {
+                   "browseEndpointContextMusicConfig": {
+                    "pageType": "MUSIC_PAGE_TYPE_USER_CHANNEL"
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "microformat": {
+  "microformatDataRenderer": {
+   "urlCanonical": "https://music.youtube.com/playlist?list=PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2",
+   "title": "Hindia, Feast, Lomba Sihir",
+   "description": "Playlist • RADITYA MHS ULM",
+   "thumbnail": {
+    "thumbnails": [
+     {
+      "url": "https://yt3.googleusercontent.com/xHD-vXypa4IYdPccyifF91bufpQ0gCS_AY8VBwudPkkY033707eWTLUjf-NcsWJ9bZTMeaW8LQ=s1200",
+      "width": 1200,
+      "height": 1200
+     }
+    ]
+   },
+   "siteName": "YouTube Music",
+   "appName": "YouTube Music",
+   "androidPackage": "com.google.android.apps.youtube.music",
+   "iosAppStoreId": "1017492454",
+   "ogType": "music.playlist",
+   "urlApplinksWeb": "https://music.youtube.com/playlist?list=PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2&feature=applinks",
+   "urlApplinksIos": "vnd.youtube.music://music.youtube.com/playlist?list=PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2&feature=applinks",
+   "urlApplinksAndroid": "vnd.youtube.music://music.youtube.com/playlist?list=PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2&feature=applinks",
+   "urlTwitterIos": "vnd.youtube.music://music.youtube.com/playlist?list=PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2&feature=twitter-deep-link",
+   "urlTwitterAndroid": "vnd.youtube.music://music.youtube.com/playlist?list=PL8rgLaI6KnfrYrbv1ffJYJFjAHFZ_0xP2&feature=twitter-deep-link",
+   "twitterCardType": "summary",
+   "twitterSiteHandle": "@youtubemusic"
+  }
+ },
+ "frameworkUpdates": {
+  "entityBatchUpdate": {
+   "mutations": [
+    {
+     "entityKey": "ElNtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX1RPUF9WT1RFRCDxAigB",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commandEntity": {
+       "key": "ElNtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX1RPUF9WT1RFRCDxAigB",
+       "command": {
+        "browseSectionListReloadEndpoint": {
+         "continuation": {
+          "reloadContinuationData": {
+           "continuation": "lanjutan-playlist",
+           "showSpinnerOverlay": true
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "entityKey": "ElFtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX05PX1NPUlQg8QIoAQ%3D%3D",
+     "type": "ENTITY_MUTATION_TYPE_REPLACE",
+     "payload": {
+      "commandEntity": {
+       "key": "ElFtdXNpY19zb3J0X29wdGlvbl9jb21tYW5kX2VudGl0eV9rZXlfVkxQTDhyZ0xhSTZLbmZyWXJidjFmZkpZSkZqQUhGWl8weFAyX05PX1NPUlQg8QIoAQ%3D%3D",
+       "command": {
+        "browseSectionListReloadEndpoint": {
+         "continuation": {
+          "reloadContinuationData": {
+           "continuation": "lanjutan-playlist",
+           "showSpinnerOverlay": true
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "timestamp": {
+    "seconds": "1797676980",
+    "nanos": 246552853
+   }
+  }
+ }
+}

@@ -1,0 +1,139 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  backend:
+    name: Backend (Rust)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env: { POSTGRES_USER: nada, POSTGRES_PASSWORD: nada, POSTGRES_DB: nada }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U nada" --health-interval 3s --health-retries 20
+      redis:
+        image: redis:8
+        ports: ['6379:6379']
+      meilisearch:
+        image: getmeili/meilisearch:v1
+        env: { MEILI_NO_ANALYTICS: 'true' }
+        ports: ['7700:7700']
+    env:
+      DATABASE_URL: postgres://nada:nada@localhost:5432/nada
+      REDIS_URL: redis://localhost:6379
+      MEILI_URL: http://localhost:7700
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.95
+        with: { components: 'clippy, rustfmt' }
+      - uses: Swatinem/rust-cache@v2
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: cargo install sqlx-cli --version 0.9.1 --locked --no-default-features --features postgres,rustls
+      - name: Migrasi dan metadata query
+        run: |
+          cargo sqlx migrate run --source server/migrations
+          cargo sqlx prepare --workspace --check -- -p nada-server -p nada-worker --all-targets
+      - run: cargo fmt --all --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - name: Tes yang butuh Redis dan Meilisearch
+        run: cargo test -p nada-infra -- --ignored
+
+  web:
+    name: Web (SvelteKit)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with: { version: 11 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@1.95
+        with: { targets: wasm32-unknown-unknown }
+      - uses: Swatinem/rust-cache@v2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter nada-app build:wasm
+      - run: pnpm --filter nada-app lint
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Tipe API sesuai dengan server
+        run: |
+          cargo run -p nada-server -- openapi > app/src/lib/api/openapi.json
+          pnpm --filter nada-app gen:api
+          git diff --exit-code app/src/lib/api
+        env: { SQLX_OFFLINE: 'true' }
+
+  desktop:
+    name: Desktop (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.95
+        with: { components: clippy }
+      - uses: Swatinem/rust-cache@v2
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y cmake libasound2-dev libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev
+      # Tauri menolak dibangun tanpa folder frontend; isinya tidak penting untuk tes Rust.
+      - run: mkdir -p app/build && echo ok > app/build/index.html
+        shell: bash
+      - run: cargo clippy -p nada-app --all-targets -- -D warnings
+      - run: cargo test -p nada-app
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with: { version: 11 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v4
+      - run: sdkmanager "ndk;27.0.12077973"
+      - uses: dtolnay/rust-toolchain@1.95
+        with: { targets: 'wasm32-unknown-unknown, aarch64-linux-android' }
+      - uses: Swatinem/rust-cache@v2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter nada-app build:wasm
+      - run: pnpm tauri android build --debug --target aarch64 --apk
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+
+  ios:
+    name: iOS (simulator)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with: { version: 11 }
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: pnpm }
+      - uses: dtolnay/rust-toolchain@1.95
+        with: { targets: 'wasm32-unknown-unknown, aarch64-apple-ios-sim' }
+      - uses: Swatinem/rust-cache@v2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter nada-app build:wasm
+      # Proyek Xcode dibuat ulang di sini karena hanya bisa dibuat di macOS.
+      - run: pnpm tauri ios init --ci
+      - run: pnpm tauri ios build --debug --target aarch64-sim --no-sign

@@ -1,0 +1,8 @@
+# Dibangkitkan atau milik bahasa lain
+/build/
+/.svelte-kit/
+/src-tauri/
+/static/
+/src/lib/wasm/
+/src/lib/api/openapi.json
+/src/lib/api/schema.d.ts

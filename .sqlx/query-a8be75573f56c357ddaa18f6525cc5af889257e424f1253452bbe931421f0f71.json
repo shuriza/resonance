@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"n!\" FROM likes l JOIN tracks t ON t.id = l.track_id JOIN albums al ON al.id = t.album_id\n           WHERE l.user_id = $1 AND t.status = 'live' AND al.release_at <= now()",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "a8be75573f56c357ddaa18f6525cc5af889257e424f1253452bbe931421f0f71"
+}

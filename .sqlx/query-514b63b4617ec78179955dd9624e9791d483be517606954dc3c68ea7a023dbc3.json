@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT count(*) AS \"n!\" FROM saved_albums s JOIN albums al ON al.id = s.album_id\n           WHERE s.user_id = $1 AND al.release_at <= now()\n             AND EXISTS (SELECT 1 FROM tracks t WHERE t.album_id = al.id AND t.status = 'live')",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "514b63b4617ec78179955dd9624e9791d483be517606954dc3c68ea7a023dbc3"
+}

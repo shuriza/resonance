@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE artists SET name = COALESCE($2, name), bio = COALESCE($3, bio), avatar_key = COALESCE($4, avatar_key) WHERE id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4982023e580508377fb57ebb26f5af5cc714c37aef4f195ce7715a00292813e4"
+}

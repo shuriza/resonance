@@ -1,0 +1,714 @@
+{
+ "responseContext": {
+  "visitorData": "pengunjung%3D%3D"
+ },
+ "contents": {
+  "twoColumnBrowseResultsRenderer": {
+   "secondaryContents": {
+    "sectionListRenderer": {
+     "contents": [
+      {
+       "musicShelfRenderer": {
+        "contents": [
+         {
+          "musicResponsiveListItemRenderer": {
+           "overlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchEndpoint": {
+                 "videoId": "7SqNVv98e8Q",
+                 "playlistId": "OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY",
+                 "index": 0,
+                 "watchEndpointMusicSupportedConfigs": {
+                  "watchEndpointMusicConfig": {
+                   "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
+                  }
+                 }
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           },
+           "flexColumns": [
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Kita usahakan rumah itu",
+                 "navigationEndpoint": {
+                  "watchEndpoint": {
+                   "videoId": "7SqNVv98e8Q",
+                   "playlistId": "OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY",
+                   "watchEndpointMusicSupportedConfigs": {
+                    "watchEndpointMusicConfig": {
+                     "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {}
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "134 jt pemutaran"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "fixedColumns": [
+            {
+             "musicResponsiveListItemFixedColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "3.32"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "playlistItemData": {
+            "videoId": "7SqNVv98e8Q"
+           },
+           "index": {
+            "runs": [
+             {
+              "text": "1"
+             }
+            ]
+           }
+          }
+         },
+         {
+          "musicResponsiveListItemRenderer": {
+           "overlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchEndpoint": {
+                 "videoId": "aHxxbTq0TXE",
+                 "playlistId": "OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY",
+                 "index": 1,
+                 "watchEndpointMusicSupportedConfigs": {
+                  "watchEndpointMusicConfig": {
+                   "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
+                  }
+                 }
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           },
+           "flexColumns": [
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Mesra-mesraannya kecil-kecilan dulu",
+                 "navigationEndpoint": {
+                  "watchEndpoint": {
+                   "videoId": "aHxxbTq0TXE",
+                   "playlistId": "OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY",
+                   "watchEndpointMusicSupportedConfigs": {
+                    "watchEndpointMusicConfig": {
+                     "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {}
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "76 jt pemutaran"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "fixedColumns": [
+            {
+             "musicResponsiveListItemFixedColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "3.30"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "playlistItemData": {
+            "videoId": "aHxxbTq0TXE"
+           },
+           "index": {
+            "runs": [
+             {
+              "text": "2"
+             }
+            ]
+           }
+          }
+         },
+         {
+          "musicResponsiveListItemRenderer": {
+           "overlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchEndpoint": {
+                 "videoId": "9xGYDLCygTw",
+                 "playlistId": "OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY",
+                 "index": 2,
+                 "watchEndpointMusicSupportedConfigs": {
+                  "watchEndpointMusicConfig": {
+                   "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
+                  }
+                 }
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_SMALL",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           },
+           "flexColumns": [
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "Lewat sudah pukul dua, makin banyak bicara kita",
+                 "navigationEndpoint": {
+                  "watchEndpoint": {
+                   "videoId": "9xGYDLCygTw",
+                   "playlistId": "OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY",
+                   "watchEndpointMusicSupportedConfigs": {
+                    "watchEndpointMusicConfig": {
+                     "musicVideoType": "MUSIC_VIDEO_TYPE_OMV"
+                    }
+                   }
+                  }
+                 }
+                }
+               ]
+              }
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {}
+             }
+            },
+            {
+             "musicResponsiveListItemFlexColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "833 rb pemutaran"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "fixedColumns": [
+            {
+             "musicResponsiveListItemFixedColumnRenderer": {
+              "text": {
+               "runs": [
+                {
+                 "text": "3.57"
+                }
+               ]
+              }
+             }
+            }
+           ],
+           "playlistItemData": {
+            "videoId": "9xGYDLCygTw"
+           },
+           "index": {
+            "runs": [
+             {
+              "text": "3"
+             }
+            ]
+           }
+          }
+         }
+        ],
+        "shelfDivider": {
+         "musicShelfDividerRenderer": {
+          "hidden": true
+         }
+        }
+       }
+      },
+      {
+       "musicCarouselShelfRenderer": {
+        "header": {
+         "musicCarouselShelfBasicHeaderRenderer": {
+          "title": {
+           "runs": [
+            {
+             "text": "Rilis untuk Anda"
+            }
+           ]
+          },
+          "headerStyle": "MUSIC_CAROUSEL_SHELF_BASIC_HEADER_STYLE_DEFAULT"
+         }
+        },
+        "contents": [
+         {
+          "musicTwoRowItemRenderer": {
+           "thumbnailRenderer": {
+            "musicThumbnailRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://yt3.googleusercontent.com/S7wvblPDzzF8MjtVqURN0d_CbSU7Xa4dsAYKQGpP7NHthuIizK63tFlYDnNiJzXclLvh_KprHju10fo=w544-h544-l90-rj",
+                "width": 544,
+                "height": 544
+               }
+              ]
+             }
+            }
+           },
+           "aspectRatio": "MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE",
+           "title": {
+            "runs": [
+             {
+              "text": "Kias",
+              "navigationEndpoint": {
+               "browseEndpoint": {
+                "browseId": "MPREb_1ZzFdh8N62u",
+                "params": "ggMrGilPTEFLNXV5X2xkZkI3VWw3cnJFWGh4LVZNanBYNUtUSXNWQTRjLUl1MA%3D%3D",
+                "browseEndpointContextSupportedConfigs": {
+                 "browseEndpointContextMusicConfig": {
+                  "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           "subtitle": {
+            "runs": [
+             {
+              "text": "Single"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "Fanny Soegi",
+              "navigationEndpoint": {
+               "browseEndpoint": {
+                "browseId": "UClbnHne1dV8mPPne-tOgUDA",
+                "browseEndpointContextSupportedConfigs": {
+                 "browseEndpointContextMusicConfig": {
+                  "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "browseEndpoint": {
+             "browseId": "MPREb_1ZzFdh8N62u",
+             "params": "ggMrGilPTEFLNXV5X2xkZkI3VWw3cnJFWGh4LVZNanBYNUtUSXNWQTRjLUl1MA%3D%3D",
+             "browseEndpointContextSupportedConfigs": {
+              "browseEndpointContextMusicConfig": {
+               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+              }
+             }
+            }
+           },
+           "thumbnailOverlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchPlaylistEndpoint": {
+                 "playlistId": "OLAK5uy_ldfB7Ul7rrEXhx-VMjpX5KTIsVA4c-Iu0"
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_MEDIUM",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "musicTwoRowItemRenderer": {
+           "thumbnailRenderer": {
+            "musicThumbnailRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://yt3.googleusercontent.com/l_K0JGMobxVSoMb8oBPHMidH-7LgOxEOW1-rK8i_Ni0TgL3-ORblykzWrKZEXNK8hvaJJDLrQNgRDuc=w544-h544-l90-rj",
+                "width": 544,
+                "height": 544
+               }
+              ]
+             }
+            }
+           },
+           "aspectRatio": "MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE",
+           "title": {
+            "runs": [
+             {
+              "text": "Selaras",
+              "navigationEndpoint": {
+               "browseEndpoint": {
+                "browseId": "MPREb_nJF4mqQY0O2",
+                "params": "ggMrGilPTEFLNXV5X2xwYzNNY2RjSEc3SGlOQzJlZ3RpaU4wdXVTS1VEeU1MRQ%3D%3D",
+                "browseEndpointContextSupportedConfigs": {
+                 "browseEndpointContextMusicConfig": {
+                  "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           "subtitle": {
+            "runs": [
+             {
+              "text": "Single"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "Kunto Aji & Nadin Amizah"
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "browseEndpoint": {
+             "browseId": "MPREb_nJF4mqQY0O2",
+             "params": "ggMrGilPTEFLNXV5X2xwYzNNY2RjSEc3SGlOQzJlZ3RpaU4wdXVTS1VEeU1MRQ%3D%3D",
+             "browseEndpointContextSupportedConfigs": {
+              "browseEndpointContextMusicConfig": {
+               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+              }
+             }
+            }
+           },
+           "thumbnailOverlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchPlaylistEndpoint": {
+                 "playlistId": "OLAK5uy_lpc3McdcHG7HiNC2egtiiN0uuSKUDyMLE"
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_MEDIUM",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           }
+          }
+         },
+         {
+          "musicTwoRowItemRenderer": {
+           "thumbnailRenderer": {
+            "musicThumbnailRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://yt3.googleusercontent.com/wlT4_X0X4mSiyRzMMuLaxNDL5ToFlFreedrORp7zzLFYkOIksuSeGtG5zQBAwYu1vcr3UDj5eRjsCtU=w544-h544-l90-rj",
+                "width": 544,
+                "height": 544
+               }
+              ]
+             }
+            }
+           },
+           "aspectRatio": "MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE",
+           "title": {
+            "runs": [
+             {
+              "text": "Tidur Bersama (feat. Danilla Riyadi)",
+              "navigationEndpoint": {
+               "browseEndpoint": {
+                "browseId": "MPREb_9ZSXjKVui7o",
+                "params": "ggMrGilPTEFLNXV5X2tycjVTZUZjQVdQZndDMzZiekRYcUFmUVNxRGVFQzlFcw%3D%3D",
+                "browseEndpointContextSupportedConfigs": {
+                 "browseEndpointContextMusicConfig": {
+                  "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           "subtitle": {
+            "runs": [
+             {
+              "text": "Single"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "Tigapagi",
+              "navigationEndpoint": {
+               "browseEndpoint": {
+                "browseId": "UCwtH2c21peCac4zO_9eNPGA",
+                "browseEndpointContextSupportedConfigs": {
+                 "browseEndpointContextMusicConfig": {
+                  "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           "navigationEndpoint": {
+            "browseEndpoint": {
+             "browseId": "MPREb_9ZSXjKVui7o",
+             "params": "ggMrGilPTEFLNXV5X2tycjVTZUZjQVdQZndDMzZiekRYcUFmUVNxRGVFQzlFcw%3D%3D",
+             "browseEndpointContextSupportedConfigs": {
+              "browseEndpointContextMusicConfig": {
+               "pageType": "MUSIC_PAGE_TYPE_ALBUM"
+              }
+             }
+            }
+           },
+           "thumbnailOverlay": {
+            "musicItemThumbnailOverlayRenderer": {
+             "content": {
+              "musicPlayButtonRenderer": {
+               "playNavigationEndpoint": {
+                "watchPlaylistEndpoint": {
+                 "playlistId": "OLAK5uy_krr5SeFcAWPfwC36bzDXqAfQSqDeEC9Es"
+                }
+               },
+               "buttonSize": "MUSIC_PLAY_BUTTON_SIZE_MEDIUM",
+               "rippleTarget": "MUSIC_PLAY_BUTTON_RIPPLE_TARGET_SELF"
+              }
+             }
+            }
+           }
+          }
+         }
+        ],
+        "itemSize": "COLLECTION_STYLE_ITEM_SIZE_SMALL"
+       }
+      }
+     ]
+    }
+   },
+   "tabs": [
+    {
+     "tabRenderer": {
+      "content": {
+       "sectionListRenderer": {
+        "contents": [
+         {
+          "musicResponsiveHeaderRenderer": {
+           "thumbnail": {
+            "musicThumbnailRenderer": {
+             "thumbnail": {
+              "thumbnails": [
+               {
+                "url": "https://yt3.googleusercontent.com/CnRlHvII5qQcoLQ8XW3_0b7qOLpBaDFtrCR-rQaCyKyQxuycqhLUc1PatxRtYFiEpDzZyzWqE1wdO0l9Cw=w544-h544-l90-rj",
+                "width": 544,
+                "height": 544
+               }
+              ]
+             }
+            }
+           },
+           "buttons": [
+            {},
+            {
+             "musicPlayButtonRenderer": {
+              "playNavigationEndpoint": {
+               "watchPlaylistEndpoint": {
+                "playlistId": "OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY"
+               }
+              }
+             }
+            },
+            {}
+           ],
+           "title": {
+            "runs": [
+             {
+              "text": "MARKERS AND SUCH PENS FLASHDISKS"
+             }
+            ]
+           },
+           "subtitle": {
+            "runs": [
+             {
+              "text": "Album"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "2024"
+             }
+            ]
+           },
+           "straplineTextOne": {
+            "runs": [
+             {
+              "text": "Sal Priadi",
+              "navigationEndpoint": {
+               "browseEndpoint": {
+                "browseId": "UCs1Iq1CQQDwTUUUtVhXmK6g",
+                "browseEndpointContextSupportedConfigs": {
+                 "browseEndpointContextMusicConfig": {
+                  "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+                 }
+                }
+               }
+              }
+             }
+            ]
+           },
+           "description": {
+            "musicDescriptionShelfRenderer": {
+             "description": {
+              "runs": [
+               {
+                "text": "Markers and Such Pens Flashdisks adalah album studio kedua karya penyanyi dan penulis lagu Indonesia Sal Priadi. Album ini dirilis pada 30 April 2024 melalui label Orang Pertunjukan. Lagu-lagu utama dari album ini adalah \"Dari Planet Lain\", \"Yasudah\", \"Episode\", \"Foto Kita Blur\", dan \"Gala Bunga Matahari\".\n\nDari Wikipedia ("
+               },
+               {
+                "text": "https://id.wikipedia.org/wiki/Markers...",
+                "navigationEndpoint": {
+                 "urlEndpoint": {
+                  "url": "https://id.wikipedia.org/wiki/Markers_and_Such_Pens_Flashdisks",
+                  "target": "TARGET_NEW_WINDOW"
+                 }
+                }
+               },
+               {
+                "text": ") berdasarkan Creative Commons Attribution CC-BY-SA 3.0 ("
+               },
+               {
+                "text": "https://creativecommons.org/licenses/...",
+                "navigationEndpoint": {
+                 "urlEndpoint": {
+                  "url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+                  "target": "TARGET_NEW_WINDOW"
+                 }
+                }
+               },
+               {
+                "text": ")"
+               }
+              ]
+             },
+             "moreButton": {},
+             "shelfStyle": "MUSIC_SHELF_STYLE_OPEN_DIALOG_ON_CLICK"
+            }
+           },
+           "secondSubtitle": {
+            "runs": [
+             {
+              "text": "15 lagu"
+             },
+             {
+              "text": " • "
+             },
+             {
+              "text": "1 jam, 3 menit"
+             }
+            ]
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "microformat": {
+  "microformatDataRenderer": {
+   "urlCanonical": "https://music.youtube.com/playlist?list=OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY",
+   "title": "MARKERS AND SUCH PENS FLASHDISKS",
+   "description": "Album • Sal Priadi",
+   "thumbnail": {
+    "thumbnails": [
+     {
+      "url": "https://yt3.googleusercontent.com/CnRlHvII5qQcoLQ8XW3_0b7qOLpBaDFtrCR-rQaCyKyQxuycqhLUc1PatxRtYFiEpDzZyzWqE1wdO0l9Cw=w544-h544-l90-rj",
+      "width": 544,
+      "height": 544
+     }
+    ]
+   },
+   "siteName": "YouTube Music",
+   "appName": "YouTube Music",
+   "androidPackage": "com.google.android.apps.youtube.music",
+   "iosAppStoreId": "1017492454",
+   "ogType": "music.album",
+   "urlApplinksWeb": "https://music.youtube.com/playlist?list=OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY&feature=applinks",
+   "urlApplinksIos": "vnd.youtube.music://music.youtube.com/playlist?list=OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY&feature=applinks",
+   "urlApplinksAndroid": "vnd.youtube.music://music.youtube.com/playlist?list=OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY&feature=applinks",
+   "urlTwitterIos": "vnd.youtube.music://music.youtube.com/playlist?list=OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY&feature=twitter-deep-link",
+   "urlTwitterAndroid": "vnd.youtube.music://music.youtube.com/playlist?list=OLAK5uy_n0pnLUPgMYmzXItrgeB4c7bo49jkCNKDY&feature=twitter-deep-link",
+   "twitterCardType": "summary",
+   "twitterSiteHandle": "@youtubemusic"
+  }
+ }
+}

@@ -1,0 +1,19 @@
+# Aplikasi web. WEB_ADDRESS berisi nama domain (Caddy mengurus HTTPS-nya) atau `:80` di belakang proxy lain.
+{$WEB_ADDRESS::80} {
+	root * /srv
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000"
+	}
+
+	# Nama berkas di sini memuat hash isinya, jadi aman disimpan selamanya.
+	@immutable path /_app/immutable/*
+	header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+	# Semua alamat aplikasi dilayani halaman yang sama.
+	try_files {path} /index.html
+	file_server
+}

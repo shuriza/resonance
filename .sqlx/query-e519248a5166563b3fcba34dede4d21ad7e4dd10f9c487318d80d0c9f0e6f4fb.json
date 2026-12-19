@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT EXISTS (SELECT 1 FROM tracks WHERE md5(fingerprint) = md5($1) AND fingerprint = $1\n                   AND artist_id <> $2 AND status IN ('live', 'blocked')) AS \"dup!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "dup!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "e519248a5166563b3fcba34dede4d21ad7e4dd10f9c487318d80d0c9f0e6f4fb"
+}

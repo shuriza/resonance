@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE users SET role = 'artist', updated_at = now() WHERE id = $1 AND role = 'listener'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "047bf91fbeddb09bda5b6995983da11f076260727b955b075add267db2a12729"
+}

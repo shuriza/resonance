@@ -1,0 +1,74 @@
+# Layanan pendukung untuk macOS dan Linux (di Windows tanpa Docker: `pnpm services`):
+#   docker compose -f deploy/docker-compose.yml up
+# Seluruh tumpukan, termasuk server, worker, dan web (butuh .env di root repo):
+#   docker compose -f deploy/docker-compose.yml --profile aplikasi up --build
+
+name: nada
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: nada
+      POSTGRES_PASSWORD: nada
+      POSTGRES_DB: nada
+    ports: ['127.0.0.1:54329:5432']
+    volumes: ['postgres:/var/lib/postgresql']
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'nada']
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:8
+    command: ['redis-server', '--appendonly', 'yes']
+    ports: ['127.0.0.1:63790:6379']
+    volumes: ['redis:/data']
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 3s
+      retries: 20
+
+  meilisearch:
+    image: getmeili/meilisearch:v1
+    environment:
+      MEILI_NO_ANALYTICS: 'true'
+    ports: ['127.0.0.1:7700:7700']
+    volumes: ['meilisearch:/meili_data']
+
+  server:
+    profiles: [aplikasi]
+    build: { context: .., dockerfile: deploy/backend.Dockerfile, target: server }
+    env_file: ../.env
+    environment: &backend
+      DATABASE_URL: postgres://nada:nada@postgres:5432/nada
+      REDIS_URL: redis://redis:6379
+      MEILI_URL: http://meilisearch:7700
+      STORAGE_DIR: /data/storage
+    ports: ['8080:8080']
+    volumes: &storage ['storage:/data/storage']
+    depends_on: &siap
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    profiles: [aplikasi]
+    build: { context: .., dockerfile: deploy/backend.Dockerfile, target: worker }
+    env_file: ../.env
+    environment: *backend
+    volumes: *storage
+    depends_on: *siap
+
+  web:
+    profiles: [aplikasi]
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args: { VITE_API_URL: '${VITE_API_URL:-http://localhost:8080}' }
+    ports: ['5173:80']
+
+volumes:
+  postgres:
+  redis:
+  meilisearch:
+  storage:

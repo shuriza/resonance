@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE tracks SET status = 'failed', failure_reason = $2, updated_at = now() WHERE id = $1 AND status = 'processing'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c249c8c59d9ad9bcb7d05ee23f5f6ce3d543f971651bf98bc7f0d9bad856d866"
+}

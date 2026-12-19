@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE playlists SET title = COALESCE($3, title), description = COALESCE($4, description),\n         is_public = COALESCE($5, is_public), updated_at = now() WHERE id = $1 AND owner_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f901dcae03a72856a46dde2c4733191d66052dfdf47764bf101291fe69ee85af"
+}

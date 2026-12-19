@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO track_assets (track_id, quality, codec, bitrate_kbps, storage_key, hls_manifest_key, size_bytes)\n                 VALUES ($1, $2, $3, $4, $5, $6, $7)\n                 ON CONFLICT (track_id, quality) DO UPDATE SET codec = excluded.codec, bitrate_kbps = excluded.bitrate_kbps,\n                 storage_key = excluded.storage_key, hls_manifest_key = excluded.hls_manifest_key, size_bytes = excluded.size_bytes",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Int4",
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "06476c184ef807cec3f2aea9a38ec295d57059d47abc29d88f5f2e8e1f2f4158"
+}

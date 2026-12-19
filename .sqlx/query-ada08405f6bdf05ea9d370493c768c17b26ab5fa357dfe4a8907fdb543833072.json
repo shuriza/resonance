@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE albums SET cover_key = NULL WHERE id = $1 AND cover_key = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ada08405f6bdf05ea9d370493c768c17b26ab5fa357dfe4a8907fdb543833072"
+}

@@ -1,0 +1,2 @@
+# Dibangun dari crate core dengan `pnpm build:wasm`.
+nada-core/

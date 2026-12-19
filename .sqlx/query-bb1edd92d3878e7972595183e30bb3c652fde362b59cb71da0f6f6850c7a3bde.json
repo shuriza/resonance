@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT id FROM artists WHERE name % $1 OR name ILIKE $2\n           ORDER BY greatest(similarity(name, $1), CASE WHEN name ILIKE $2 THEN 0.5 ELSE 0 END) DESC, name LIMIT $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "artists",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "bb1edd92d3878e7972595183e30bb3c652fde362b59cb71da0f6f6850c7a3bde"
+}

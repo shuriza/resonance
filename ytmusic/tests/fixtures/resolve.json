@@ -1,0 +1,16 @@
+{
+ "responseContext": {
+  "visitorData": "pengunjung%3D%3D"
+ },
+ "endpoint": {
+  "browseEndpoint": {
+   "browseId": "UCnPGfZPlI2jAJFnU4Lo2lxw",
+   "canonicalBaseUrl": "/@Hindia",
+   "browseEndpointContextSupportedConfigs": {
+    "browseEndpointContextMusicConfig": {
+     "pageType": "MUSIC_PAGE_TYPE_ARTIST"
+    }
+   }
+  }
+ }
+}

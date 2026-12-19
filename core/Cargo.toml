@@ -1,0 +1,41 @@
+[package]
+name = "nada-core"
+description = "Logika bersama Nada: antrean, library lokal, protokol sinkronisasi, metadata. Native untuk Tauri, WebAssembly untuk web."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["native"]
+# Pemindaian folder, pembacaan tag, dan penyimpanan SQLite. Tidak tersedia di WebAssembly.
+native = ["dep:lofty", "dep:walkdir", "dep:rusqlite", "dep:rayon", "dep:sha2", "dep:hex"]
+# Binding wasm-bindgen untuk klien web.
+wasm = ["dep:wasm-bindgen", "dep:serde-wasm-bindgen", "dep:tsify", "dep:js-sys"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+lofty = { version = "0.26.0", optional = true }
+walkdir = { version = "3.1.1", optional = true }
+rusqlite = { version = "0.43.0", features = ["bundled"], optional = true }
+rayon = { version = "1.12.0", optional = true }
+sha2 = { workspace = true, optional = true }
+hex = { workspace = true, optional = true }
+
+wasm-bindgen = { version = "0.2.130", optional = true }
+serde-wasm-bindgen = { version = "0.6.5", optional = true }
+tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }
+js-sys = { version = "0.3", optional = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[package.metadata.wasm-pack.profile.release]
+# Rust >= 1.82 memakai fitur bulk memory dan konversi float tanpa trap secara bawaan.
+wasm-opt = ["-Oz", "--enable-bulk-memory", "--enable-nontrapping-float-to-int", "--enable-sign-ext", "--enable-mutable-globals", "--enable-reference-types", "--enable-multivalue"]

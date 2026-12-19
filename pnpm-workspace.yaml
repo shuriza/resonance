@@ -1,0 +1,8 @@
+packages:
+  - app
+
+engineStrict: true
+allowBuilds:
+  esbuild: true
+  '@tailwindcss/oxide': true
+  wasm-pack: true

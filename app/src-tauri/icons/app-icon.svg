@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Penanda sementara, sama dengan favicon. Setelah diganti: pnpm tauri icon src-tauri/icons/app-icon.svg -->
+  <path d="M0 0h1024v1024H0z" fill="#0b0e14"/>
+  <path d="M300 192h532v532L724 832H192V300z" fill="none" stroke="#f2c14e" stroke-width="44"/>
+  <path d="M368 672V352l288 320V352" fill="none" stroke="#f2c14e" stroke-width="84" stroke-linejoin="miter"/>
+</svg>

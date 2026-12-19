@@ -1,0 +1,52 @@
+[package]
+name = "nada-server"
+description = "API Nada: autentikasi, katalog, playlist, unggah musisi, statistik, sinkronisasi WebSocket."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "nada-server"
+path = "src/main.rs"
+
+[dependencies]
+nada-core = { workspace = true }
+nada-infra = { workspace = true }
+nada-ytmusic = { workspace = true, features = ["openapi"] }
+
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+time = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+socket2 = { workspace = true }
+futures = { workspace = true }
+bytes = { workspace = true }
+reqwest = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+base64 = { workspace = true }
+rand = { workspace = true }
+url = { workspace = true }
+redis = { workspace = true }
+sqlx = { workspace = true }
+
+axum = { version = "0.8.9", features = ["ws", "macros"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["compression-br", "compression-gzip", "cors", "trace", "fs", "limit", "request-id", "sensitive-headers", "timeout", "util"] }
+http-body-util = "0.1"
+utoipa = { version = "6.0.0", features = ["axum_extras", "uuid", "time"] }
+utoipa-axum = "0.3.0"
+utoipa-scalar = { version = "0.4.0", features = ["axum"] }
+jsonwebtoken = { version = "12.0.0", default-features = false, features = ["rust_crypto", "use_pem"] }
+argon2 = "0.6.0"
+dotenvy = "0.15.7"
+tokio-util = { version = "0.7", features = ["io"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+tokio-tungstenite = "0.30.0"

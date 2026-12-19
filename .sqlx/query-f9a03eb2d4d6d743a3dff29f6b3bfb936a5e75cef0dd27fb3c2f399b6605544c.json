@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE playlist_tracks SET position = position + $3 WHERE playlist_id = $1 AND position >= $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f9a03eb2d4d6d743a3dff29f6b3bfb936a5e75cef0dd27fb3c2f399b6605544c"
+}

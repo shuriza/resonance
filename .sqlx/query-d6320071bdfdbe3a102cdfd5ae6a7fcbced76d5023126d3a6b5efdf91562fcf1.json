@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO playlist_tracks (playlist_id, track_id, position)\n         SELECT $1, track_id, $3 + ord::int - 1 FROM unnest($2::uuid[]) WITH ORDINALITY AS u(track_id, ord)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "UuidArray",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d6320071bdfdbe3a102cdfd5ae6a7fcbced76d5023126d3a6b5efdf91562fcf1"
+}

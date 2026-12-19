@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE albums SET title = COALESCE($3, title), release_at = COALESCE($4, release_at), updated_at = now()\n         WHERE id = $1 AND artist_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "2b150b0faf7fa5c446d6da12593236e7c74011a467b9b7bda9f0135e880ec7ec"
+}

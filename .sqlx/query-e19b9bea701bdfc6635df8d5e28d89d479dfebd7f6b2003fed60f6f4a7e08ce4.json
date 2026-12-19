@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO devices (id, user_id, platform, name, push_token) VALUES ($1, $2, $3, $4, $5)\n         ON CONFLICT (user_id, id) DO UPDATE SET platform = excluded.platform, name = excluded.name,\n         push_token = excluded.push_token, last_seen = now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e19b9bea701bdfc6635df8d5e28d89d479dfebd7f6b2003fed60f6f4a7e08ce4"
+}

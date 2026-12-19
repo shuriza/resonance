@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT (p.started_at AT TIME ZONE 'Asia/Jakarta')::date AS \"day!\", count(*) AS \"plays!\"\n           FROM plays p JOIN tracks t ON t.id = p.track_id\n           WHERE t.artist_id = $1 AND p.started_at >= now() - make_interval(days => $2)\n           GROUP BY 1 ORDER BY 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "day!",
+        "type_info": "Date",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "plays!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      null,
+      null
+    ]
+  },
+  "hash": "e9e8b3e6f0fdf0c70d4d9be6f475f90e04b20ec64ea28c258e1406e00eab00a3"
+}
