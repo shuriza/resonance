@@ -8,8 +8,10 @@
 	import Dialog from '#lib/components/Dialog.svelte';
 	import Icon from '#lib/components/Icon.svelte';
 	import Switch from '#lib/components/Switch.svelte';
+	import PlayerMode from '#lib/components/player/PlayerMode.svelte';
 	import { hasAccounts } from '#lib/features.ts';
 	import { errorText, i18n, setLocale, t, type Locale, type MessageKey } from '#lib/i18n/index.svelte.ts';
+	import { isTauri } from '#lib/platform.ts';
 	import { auth } from '#lib/stores/auth.svelte.ts';
 	import { characters } from '#lib/stores/characters.svelte.ts';
 	import { player } from '#lib/stores/player.svelte.ts';
@@ -164,12 +166,17 @@
 	<section class="mt-10">
 		<h2 class="section-title mb-2">{t('settings.playback')}</h2>
 		<div class="divide-y divide-line border-y border-line">
-			<Switch
-				checked={settings.musicFocus}
-				label={t('settings.musicFocus')}
-				hint={t('settings.musicFocusHint')}
-				onChange={(on) => settings.setMusicFocus(on)}
-			/>
+			{#if !isTauri}
+				<div class="max-w-xl py-3"><PlayerMode /></div>
+			{/if}
+			{#if !ui.videoInNowPlayingOnly && (isTauri || settings.playerMode === 'video')}
+				<Switch
+					checked={settings.musicFocus}
+					label={t('settings.musicFocus')}
+					hint={t('settings.musicFocusHint')}
+					onChange={(on) => settings.setMusicFocus(on)}
+				/>
+			{/if}
 			<Switch
 				checked={settings.autoplay}
 				label={t('settings.autoplay')}

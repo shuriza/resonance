@@ -78,10 +78,13 @@ export class YouTubeDeck implements Deck {
 
 	/** Siapkan bingkai sebelum dibutuhkan, supaya lagu pertama mulai lebih cepat. */
 	prepare(): Promise<void> {
-		this.#ready ??= this.#open().catch((error) => {
-			this.destroy();
-			throw error;
-		});
+		if (!this.#ready) {
+			const ready = this.#open();
+			this.#ready = ready;
+			void ready.catch(() => {
+				if (this.#ready === ready) this.destroy();
+			});
+		}
 		return this.#ready;
 	}
 
@@ -121,12 +124,15 @@ export class YouTubeDeck implements Deck {
 				}
 			};
 			window.addEventListener('message', onMessage);
+			const onLoad = () => (greet ??= setInterval(() => this.#post({ event: 'listening' }), 100));
 			this.#unlisten = () => {
 				clearInterval(greet);
 				clearTimeout(giveUp);
 				window.removeEventListener('message', onMessage);
+				frame.removeEventListener('load', onLoad);
+				reject(new DOMException('Pemutar ditutup', 'AbortError'));
 			};
-			frame.addEventListener('load', () => (greet ??= setInterval(() => this.#post({ event: 'listening' }), 100)));
+			frame.addEventListener('load', onLoad);
 			this.#host.append(frame);
 		});
 	}
@@ -157,7 +163,7 @@ export class YouTubeDeck implements Deck {
 		this.#start(this.#position);
 	}
 
-	/** Mode fokus menunggu layar pemutar terlihat sebelum mengirim perintah putar. */
+	/** Tunggu area video terlihat bila mode pemutar memerlukannya. */
 	#waitForView() {
 		const view = this.#beforePlay?.();
 		if (!view) return;
@@ -266,8 +272,11 @@ export class YouTubeDeck implements Deck {
 		else if (event === 'onError' && typeof info === 'number') {
 			clearTimeout(this.#patience);
 			this.#events.error(errorCode(info));
-		} else if (event === 'onAutoplayBlocked') this.#events.blocked();
-		else if (event === 'infoDelivery' && info && typeof info === 'object') this.#update(info as Info);
+		} else if (event === 'onAutoplayBlocked') {
+			this.#wantPlay = false;
+			clearTimeout(this.#patience);
+			this.#events.blocked();
+		} else if (event === 'infoDelivery' && info && typeof info === 'object') this.#update(info as Info);
 	}
 
 	#update(info: Info) {

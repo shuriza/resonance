@@ -17,6 +17,7 @@ import { YouTubeDeck } from '#lib/player/youtube.ts';
 import type { DeckEvents } from '#lib/player/deck.ts';
 import { trackKey } from '#lib/tracks.ts';
 import { auth } from './auth.svelte.ts';
+import { settings } from './settings.svelte.ts';
 
 class PlayerStore {
 	snapshot = $state.raw<PlayerSnapshot>(EMPTY_SNAPSHOT);
@@ -34,6 +35,14 @@ class PlayerStore {
 
 	get track(): TrackRef | null {
 		return this.snapshot.current?.track ?? null;
+	}
+
+	get usesYouTube() {
+		return this.track?.source.kind === 'youtube' && (isTauri || !settings.audioOnly);
+	}
+
+	get artworkUrl() {
+		return this.snapshot.playbackArtworkUrl ?? this.track?.artworkUrl;
 	}
 
 	get isPlaying() {
@@ -71,7 +80,7 @@ class PlayerStore {
 		};
 		const backend: PlayerBackend = isTauri
 			? new NativePlayer(createYouTube)
-			: new (await import('#lib/player/web.ts')).WebPlayer(createYouTube);
+			: new (await import('#lib/player/web.ts')).WebPlayer(createYouTube, settings.audioOnly);
 		backend.onState((snapshot) => {
 			this.snapshot = snapshot;
 			this.#receivedAt = performance.now();
@@ -101,6 +110,10 @@ class PlayerStore {
 		this.#backend?.setQuality(quality);
 	}
 
+	setAudioOnly(on: boolean) {
+		this.#run((backend) => backend.setAudioOnly?.(on) ?? Promise.resolve());
+	}
+
 	#run(action: (b: PlayerBackend) => Promise<void>) {
 		if (this.#backend) void action(this.#backend).catch((err) => console.error('perintah pemutar gagal', err));
 	}
@@ -126,8 +139,10 @@ class PlayerStore {
 		this.#run((b) => b.append(tracks));
 	}
 
-	extendRadio(tracks: TrackRef[]) {
-		this.#run((b) => b.extendRadio(tracks));
+	async extendRadio(tracks: TrackRef[]) {
+		const revision = this.queue.revision;
+		const added = await this.#backend?.extendRadio(tracks);
+		return typeof added === 'number' ? added > 0 : this.queue.revision !== revision;
 	}
 
 	extendContext(key: string, tracks: TrackRef[]) {

@@ -5,23 +5,28 @@
 	import { stage, type SlotName } from '#lib/stores/stage.svelte.ts';
 	import { ui } from '#lib/stores/ui.svelte.ts';
 
-	let { canExpand }: { canExpand: boolean } = $props();
+	let { inApp }: { inApp: boolean } = $props();
 
 	const SETTLE_MS = 600;
-	const layers: Record<SlotName, number> = { panel: 31, float: 45, full: 41 };
+	const FULL_SLOT: readonly SlotName[] = ['full'];
+	const FOCUS_SLOTS: readonly SlotName[] = ['full', 'dock'];
+	const layers: Record<SlotName, number> = { panel: 31, float: 45, full: 41, dock: 31 };
 
 	let outer: HTMLElement;
 	let inner: HTMLElement;
 	let layer = $state(0);
-	const visible = $derived(player.track?.source.kind === 'youtube');
-	let wasFull = false;
-	let wasFocused = false;
+	const showsVideo = $derived(ui.showsYouTubeVideo);
+	const onlyFull = $derived(ui.videoInNowPlayingOnly);
+	const requiresVisibleView = $derived(!ui.coverMode && (settings.musicFocus || onlyFull));
+	const stageVisible = $derived(showsVideo && (!onlyFull || ui.nowPlayingOpen));
+	let wasFullOpen = false;
+	let wasFullOnly = untrack(() => onlyFull);
 
-	onMount(() => void player.init(inner, () => (settings.musicFocus ? showFocusView() : undefined)));
+	onMount(() => void player.init(inner, () => (requiresVisibleView ? waitForVisibleView() : undefined)));
 
 	function place() {
-		const focused = settings.musicFocus;
-		const found = focused && (!canExpand || !ui.nowPlayingOpen) ? null : stage.best(focused ? 'full' : undefined);
+		const slots = onlyFull ? FULL_SLOT : settings.musicFocus ? FOCUS_SLOTS : undefined;
+		const found = stageVisible ? stage.best(slots) : null;
 		if (!found) {
 			outer.style.visibility = 'hidden';
 			return null;
@@ -35,16 +40,18 @@
 		return rect;
 	}
 
-	async function showFocusView() {
-		if (!canExpand || document.hidden) return false;
-		try {
-			await ui.openNowPlaying();
-		} catch {
-			return false;
+	async function waitForVisibleView() {
+		if (!inApp || document.hidden) return false;
+		if (onlyFull) {
+			try {
+				await ui.openNowPlaying();
+			} catch {
+				return false;
+			}
 		}
 		await tick();
-		if (!settings.musicFocus) return true;
-		if (document.hidden) return false;
+		if (!requiresVisibleView) return true;
+		if (!inApp || document.hidden) return false;
 		const rect = place();
 		if (!rect) return false;
 		const width = Math.max(0, Math.min(innerWidth, rect.right) - Math.max(0, rect.left));
@@ -52,18 +59,18 @@
 		return width * height > (rect.width * rect.height) / 2;
 	}
 
-	function pauseFocusVideo() {
-		if (settings.musicFocus && visible && (player.isPlaying || player.isBusy)) player.pause();
+	function pauseRestrictedVideo() {
+		if (requiresVisibleView && showsVideo && (player.isPlaying || player.isBusy)) player.pause();
 	}
 
 	$effect(() => {
-		const focused = settings.musicFocus;
-		const full = canExpand && ui.nowPlayingOpen;
-		const closed = !full && (wasFull || !wasFocused);
-		const playingOutOfView = player.isPlaying && (!full || document.hidden);
-		if (focused && (closed || playingOutOfView)) untrack(pauseFocusVideo);
-		wasFull = full;
-		wasFocused = focused;
+		const fullOpen = ui.nowPlayingOpen;
+		const leftFullView = !fullOpen && (wasFullOpen || !wasFullOnly);
+		wasFullOpen = fullOpen;
+		wasFullOnly = onlyFull;
+		const playing = player.isPlaying;
+		if (!showsVideo || !requiresVisibleView || !(playing || player.isBusy)) return;
+		if (!inApp || document.hidden || (onlyFull && !fullOpen && (leftFullView || playing))) untrack(pauseRestrictedVideo);
 	});
 
 	// Letak diikuti setiap bingkai gambar selama tata letak mungkin masih bergerak, lalu cukup diperiksa
@@ -71,7 +78,8 @@
 	$effect(() => {
 		void stage.version;
 		void settings.musicFocus;
-		if (!visible) return;
+		void onlyFull;
+		if (!stageVisible) return;
 		let frame = 0;
 		let until = 0;
 		const follow = () => {
@@ -94,13 +102,8 @@
 	});
 </script>
 
-<svelte:document onvisibilitychange={() => document.hidden && pauseFocusVideo()} />
+<svelte:document onvisibilitychange={() => document.hidden && pauseRestrictedVideo()} />
 
-<div
-	bind:this={outer}
-	class="invisible fixed top-0 left-0 overflow-hidden bg-black"
-	class:hidden={!visible || (settings.musicFocus && !ui.nowPlayingOpen)}
-	style:z-index={layer}
->
+<div bind:this={outer} class="invisible fixed top-0 left-0 overflow-hidden bg-black" class:hidden={!stageVisible} style:z-index={layer}>
 	<div bind:this={inner} class="h-full w-full"></div>
 </div>

@@ -1,7 +1,7 @@
 import { untrack } from 'svelte';
 
 /** Tempat bingkai video YouTube bisa ditampilkan, dari yang paling diutamakan. */
-export type SlotName = 'full' | 'float' | 'panel';
+export type SlotName = 'full' | 'float' | 'panel' | 'dock';
 
 const ORDER: SlotName[] = ['full', 'float', 'panel'];
 
@@ -25,8 +25,8 @@ class StageStore {
 	}
 
 	/** Tempat terbaik yang sedang terlihat, beserta letaknya di layar. */
-	best(only?: SlotName): { name: SlotName; rect: DOMRect } | null {
-		for (const name of only ? [only] : ORDER) {
+	best(order: readonly SlotName[] = ORDER): { name: SlotName; rect: DOMRect } | null {
+		for (const name of order) {
 			for (const [node, slot] of this.#slots) {
 				if (slot !== name) continue;
 				const rect = node.getBoundingClientRect();

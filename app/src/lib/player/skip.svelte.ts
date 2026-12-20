@@ -7,7 +7,7 @@ import { videoIdOf } from '#lib/tracks.ts';
 
 /** Lewati bagian yang bukan musik. Dipanggil sekali dari layout utama. */
 export function useSegmentSkip() {
-	const videoId = $derived(settings.skipSegments ? videoIdOf(player.track) : null);
+	const videoId = $derived(settings.skipSegments && player.usesYouTube ? videoIdOf(player.track) : null);
 	let segments = $state.raw<Segment[]>([]);
 	/** Bagian yang diminta pengguna untuk tetap diputar. */
 	let kept = new Set<string>();

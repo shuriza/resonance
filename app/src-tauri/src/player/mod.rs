@@ -626,6 +626,7 @@ impl PlayerService {
                 .await
                 .map_err(|e| e.to_string())?
             }
+            TrackSource::Youtube { .. } | TrackSource::Audius { .. } => Err(codes::UNSUPPORTED_FORMAT.to_string()),
         }
     }
 
@@ -633,7 +634,9 @@ impl PlayerService {
     async fn open(&self, item: &QueueItem) -> Result<Media, String> {
         match &item.track.source {
             // File lokal di ponsel belum didukung (fase 2).
-            TrackSource::Local { .. } => Err(codes::UNSUPPORTED_FORMAT.to_string()),
+            TrackSource::Local { .. } | TrackSource::Youtube { .. } | TrackSource::Audius { .. } => {
+                Err(codes::UNSUPPORTED_FORMAT.to_string())
+            }
             TrackSource::Remote { track_id } => {
                 let url = self.api.stream_url(track_id, "hls").await.map_err(|err| err.code().to_string())?;
                 Ok(Media::new(url, &item.track))

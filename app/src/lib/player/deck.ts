@@ -14,7 +14,7 @@ export interface DeckEvents {
 	blocked(): void;
 }
 
-/** Satu sumber suara di browser: berkas HLS dari server Nada, atau pemutar tersemat YouTube. */
+/** Sumber suara untuk antrean browser. */
 export interface Deck {
 	/** Selesai setelah lagu diserahkan ke pemutarnya. Pemuatan yang tersusul pemuatan lain diabaikan. */
 	load(track: TrackRef, startMs: number, autoplay: boolean): Promise<void>;

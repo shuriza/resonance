@@ -2,7 +2,11 @@
 
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
+import { MediaQuery } from 'svelte/reactivity';
+import { isTauri } from '#lib/platform.ts';
 import type { TrackRef } from '#lib/player/types.ts';
+import { player } from './player.svelte.ts';
+import { settings } from './settings.svelte.ts';
 
 export interface ReportTarget {
 	type: 'track' | 'album' | 'artist' | 'playlist';
@@ -14,6 +18,8 @@ export interface ReportTarget {
 export type PlayerTab = 'queue' | 'lyrics' | 'related';
 
 const PANEL_KEY = 'nada.panel';
+const desktopPanel = new MediaQuery('(min-width: 768px)');
+const mobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 /** Lebar tempat panel kanan muat di samping isi halaman tanpa menyempitkannya. */
 const WIDE = '(min-width: 1280px)';
 
@@ -29,6 +35,8 @@ class UiStore {
 	#openingNowPlaying: Promise<void> | null = null;
 	/** Panel kanan di layar lebar, tetap terbuka saat berpindah halaman. */
 	#docked = $state(matchMedia(WIDE).matches && localStorage.getItem(PANEL_KEY) !== '0');
+	/** Fokus musik membuka rincian saat sesi dimulai. Pengguna bisa meringkasnya sambil mendengarkan. */
+	#focusPanelOpen = $state(true);
 
 	/* Layar penuh disimpan di riwayat navigasi, jadi tombol kembali di browser dan Android menutupnya,
 	 * bukan meninggalkan halaman di bawahnya. */
@@ -36,8 +44,28 @@ class UiStore {
 		return page.state.panel === 'nowPlaying';
 	}
 
+	get videoInNowPlayingOnly(): boolean {
+		return !isTauri && (mobileDevice || !desktopPanel.current);
+	}
+
+	get coverMode(): boolean {
+		return !isTauri && settings.playerMode === 'cover';
+	}
+
+	get showsYouTubeVideo(): boolean {
+		return player.usesYouTube && !this.coverMode;
+	}
+
+	get floatingPlayerAllowed(): boolean {
+		return !settings.musicFocus && (isTauri || settings.playerMode === 'video') && !this.videoInNowPlayingOnly;
+	}
+
+	get dockTrack(): TrackRef | null {
+		return settings.musicFocus && !this.videoInNowPlayingOnly && this.showsYouTubeVideo ? player.track : null;
+	}
+
 	get panelOpen(): boolean {
-		return this.#docked;
+		return this.dockTrack ? this.#focusPanelOpen : this.#docked;
 	}
 
 	openNowPlaying() {
@@ -53,6 +81,10 @@ class UiStore {
 	}
 
 	setPanel(open: boolean) {
+		if (this.dockTrack) {
+			this.#focusPanelOpen = open;
+			return;
+		}
 		this.#docked = open;
 		localStorage.setItem(PANEL_KEY, open ? '1' : '0');
 	}
@@ -61,12 +93,12 @@ class UiStore {
 	openTab(tab: PlayerTab) {
 		this.tab = tab;
 		if (this.nowPlayingOpen) return;
-		if (matchMedia('(min-width: 768px)').matches) this.setPanel(true);
+		if (desktopPanel.current) this.setPanel(true);
 		else this.openNowPlaying();
 	}
 
 	toggleTab(tab: PlayerTab) {
-		if (this.panelOpen && this.tab === tab && !this.nowPlayingOpen) this.setPanel(false);
+		if (desktopPanel.current && this.panelOpen && this.tab === tab && !this.nowPlayingOpen) this.setPanel(false);
 		else this.openTab(tab);
 	}
 

@@ -1,8 +1,9 @@
-// Rilis musisi dari server Nada: elemen <audio> dengan HLS (bawaan di Safari, hls.js di browser lain).
+// Audio langsung dari Audius dan HLS dari server Nada memakai elemen audio yang sama.
 
 import type Hls from 'hls.js';
 import { ApiError, type StreamInfo } from '#lib/api/client.ts';
 import { catalogApi } from '#lib/api/endpoints.ts';
+import { audiusStreamUrl, isAudiusTrackId } from '#lib/audius.ts';
 import { settings } from '#lib/stores/settings.svelte.ts';
 import type { Deck, DeckEvents } from './deck.ts';
 import type { TrackRef } from './types.ts';
@@ -14,7 +15,7 @@ const MAX_NETWORK_RETRIES = 2;
  * browser lain memakai hls.js dan native hanya cadangan. */
 const nativeHlsFirst = navigator.vendor.startsWith('Apple');
 
-export class HlsDeck implements Deck {
+export class AudioDeck implements Deck {
 	#audio = new Audio();
 	#events: DeckEvents;
 	#hls: Hls | null = null;
@@ -31,17 +32,18 @@ export class HlsDeck implements Deck {
 		const audio = this.#audio;
 		audio.preload = 'auto';
 		audio.addEventListener('playing', () => {
+			if (!this.#attached || audio.paused) return;
 			this.#networkRetries = 0;
 			events.playing();
 		});
-		audio.addEventListener('pause', () => !audio.ended && this.#attached && events.paused());
-		audio.addEventListener('waiting', () => events.waiting());
-		audio.addEventListener('ended', () => events.ended());
+		audio.addEventListener('pause', () => this.#attached && audio.paused && !audio.ended && events.paused());
+		audio.addEventListener('waiting', () => this.#attached && events.waiting());
+		audio.addEventListener('ended', () => this.#attached && audio.ended && events.ended());
 		audio.addEventListener('durationchange', () => events.progress());
 		audio.addEventListener('error', () => {
-			if (!audio.getAttribute('src') && !this.#hls) return;
+			if (!this.#attached || !audio.error) return;
 			console.warn('[pemutar] galat elemen audio', audio.error?.code, audio.error?.message);
-			events.error('stream_unavailable');
+			events.error(audio.error.code === MediaError.MEDIA_ERR_NETWORK ? 'network' : 'stream_unavailable');
 		});
 	}
 
@@ -69,16 +71,21 @@ export class HlsDeck implements Deck {
 		this.#track = track;
 		this.#wantPlay = autoplay;
 		this.#resumeAt = startMs;
-		this.#attached = false;
+		this.#detach();
 		try {
-			if (track.source.kind !== 'remote') throw new DeckError('unsupported_format');
-			const info = await catalogApi.stream(track.source.trackId, settings.quality, !nativeHlsFirst);
-			if (generation !== this.#generation) return;
-			await this.#attach(info, startMs);
-			if (generation !== this.#generation) return;
+			const { source } = track;
+			if (source.kind === 'audius' && isAudiusTrackId(source.trackId)) {
+				this.#audio.src = audiusStreamUrl(source.trackId);
+			} else if (source.kind === 'remote') {
+				const info = await catalogApi.stream(source.trackId, settings.quality, !nativeHlsFirst);
+				if (generation !== this.#generation) return;
+				await this.#attachHls(info, generation);
+				if (generation !== this.#generation) return;
+			} else {
+				throw new DeckError('unsupported_format');
+			}
 			this.#attached = true;
-			// Pengguna menggeser posisi selagi lagu dimuat.
-			if (this.#resumeAt !== startMs) this.#audio.currentTime = this.#resumeAt / 1000;
+			if (this.#resumeAt > 0) this.#audio.currentTime = this.#resumeAt / 1000;
 			if (this.#wantPlay) await this.#audio.play();
 		} catch (err) {
 			if (generation !== this.#generation) return;
@@ -122,28 +129,25 @@ export class HlsDeck implements Deck {
 	}
 
 	/** Pasang sumber HLS ke elemen audio. */
-	async #attach(info: StreamInfo, startMs: number) {
-		this.#detach();
+	async #attachHls(info: StreamInfo, generation: number) {
 		const nativeHls = !!this.#audio.canPlayType('application/vnd.apple.mpegurl');
 		const playNative = () => {
 			this.#audio.src = info.url;
-			this.#audio.addEventListener(
-				'loadedmetadata',
-				() => {
-					if (startMs > 0) this.#audio.currentTime = startMs / 1000;
-				},
-				{ once: true }
-			);
 		};
 		if (nativeHls && nativeHlsFirst) return playNative();
 		const { default: HlsClass } = await import('hls.js');
+		if (generation !== this.#generation) return;
 		if (!HlsClass.isSupported()) {
 			if (nativeHls) return playNative();
 			throw new DeckError('unsupported_format');
 		}
-		const hls = new HlsClass({ maxBufferLength: 30, enableWorker: true, startPosition: startMs > 0 ? startMs / 1000 : -1 });
+		const hls = new HlsClass({
+			maxBufferLength: 30,
+			enableWorker: true,
+			startPosition: this.#resumeAt > 0 ? this.#resumeAt / 1000 : -1
+		});
 		hls.on(HlsClass.Events.ERROR, (_event, data) => {
-			if (!data.fatal) return;
+			if (!data.fatal || generation !== this.#generation) return;
 			console.warn('[pemutar] galat HLS', data.type, data.details, data.error?.message);
 			if (data.type === HlsClass.ErrorTypes.MEDIA_ERROR) {
 				hls.recoverMediaError();

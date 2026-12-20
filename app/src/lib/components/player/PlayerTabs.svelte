@@ -5,7 +5,7 @@
 	import { t, type MessageKey } from '#lib/i18n/index.svelte.ts';
 	import { ui, type PlayerTab } from '#lib/stores/ui.svelte.ts';
 
-	let { large = false }: { large?: boolean } = $props();
+	let { large = false, collapsed = false }: { large?: boolean; collapsed?: boolean } = $props();
 
 	const tabs: { id: PlayerTab; label: MessageKey }[] = [
 		{ id: 'queue', label: 'player.queue' },
@@ -15,12 +15,17 @@
 	const prefix = `pemutar-${Math.random().toString(36).slice(2, 8)}`;
 	let buttons: HTMLButtonElement[] = $state([]);
 
+	function select(tab: PlayerTab) {
+		ui.tab = tab;
+		if (collapsed) ui.setPanel(true);
+	}
+
 	function onKeydown(event: KeyboardEvent, index: number) {
 		const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
 		if (!step) return;
 		event.preventDefault();
 		const next = (index + step + tabs.length) % tabs.length;
-		ui.tab = tabs[next].id;
+		select(tabs[next].id);
 		buttons[next]?.focus();
 	}
 </script>
@@ -38,7 +43,7 @@
 			class="-mb-px flex min-h-11 items-center gap-2 border-b-2 px-3 text-sm {ui.tab === tab.id
 				? 'border-accent font-semibold text-text'
 				: 'border-transparent text-dim hover:text-text'}"
-			onclick={() => (ui.tab = tab.id)}
+			onclick={() => select(tab.id)}
 			onkeydown={(event) => onKeydown(event, i)}
 		>
 			{t(tab.label)}
@@ -47,11 +52,14 @@
 </div>
 <div
 	id="{prefix}-isi"
+	hidden={collapsed}
 	role="tabpanel"
 	aria-labelledby="{prefix}-{ui.tab}"
 	tabindex="-1"
 	data-gulir
 	class="min-h-0 flex-1 overflow-y-auto overscroll-contain outline-none"
 >
-	{#if ui.tab === 'queue'}<QueueView />{:else if ui.tab === 'lyrics'}<LyricsView {large} />{:else}<RelatedView />{/if}
+	{#if !collapsed}
+		{#if ui.tab === 'queue'}<QueueView />{:else if ui.tab === 'lyrics'}<LyricsView {large} />{:else}<RelatedView />{/if}
+	{/if}
 </div>

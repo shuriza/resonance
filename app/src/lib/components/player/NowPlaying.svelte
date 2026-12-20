@@ -24,7 +24,8 @@
 	let showTabs = $state(false);
 
 	const track = $derived(player.track);
-	const focusVideo = $derived(settings.musicFocus && track?.source.kind === 'youtube');
+	const showsVideo = $derived(ui.showsYouTubeVideo);
+	const videoVisibleOnOpen = $derived((settings.musicFocus || ui.videoInNowPlayingOnly) && showsVideo);
 	const scene = $derived(sceneFor(characters.active, 'playing'));
 	const shareable = $derived(track && shareTarget(track));
 	const tabs: { id: PlayerTab; label: MessageKey; icon: IconName }[] = [
@@ -45,10 +46,10 @@
 </script>
 
 {#snippet picture()}
-	{#if track?.source.kind === 'youtube'}
+	{#if showsVideo}
 		<div class="h-full w-full" {@attach stage.slot('full')}></div>
 	{:else if track}
-		<Artwork src={track.artworkUrl} seed={track.title} alt={track.album ?? track.title} size={480} corner={showTabs ? 6 : 28} eager />
+		<Artwork src={player.artworkUrl} seed={track.title} alt={track.album ?? track.title} size={480} corner={showTabs ? 6 : 28} eager />
 	{/if}
 {/snippet}
 
@@ -60,7 +61,7 @@
 		aria-label={t('player.nowPlaying')}
 		tabindex="-1"
 		class="fixed inset-0 isolate z-40 flex flex-col overflow-hidden bg-bg pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] outline-none"
-		transition:fly={{ y: 40, duration: focusVideo ? 0 : ms(180) }}
+		transition:fly={{ y: 40, duration: videoVisibleOnOpen ? 0 : ms(180) }}
 		onkeydown={onKeydown}
 	>
 		<Backdrop {scene} mode={showTabs ? 'redup' : 'utama'} />
@@ -90,11 +91,11 @@
 		<div class="flex min-h-0 flex-1 {showTabs ? 'max-md:flex-col' : ''}">
 			{#if showTabs}
 				<div class="flex-none px-4 pb-3 md:hidden">
-					{#if track.source.kind === 'youtube'}
+					{#if showsVideo}
 						<div class="mx-auto mb-3 h-[200px] w-full max-w-96">{@render picture()}</div>
 					{/if}
 					<div class="flex items-center gap-3">
-						{#if track.source.kind !== 'youtube'}
+						{#if !showsVideo}
 							<div class="h-16 w-16 flex-none">{@render picture()}</div>
 						{/if}
 						<div class="min-w-0 flex-1"><TrackTitle /></div>
@@ -116,7 +117,7 @@
 					: 'flex'}"
 			>
 				<div
-					class="mx-auto w-full flex-none md:mx-0 {track.video
+					class="mx-auto w-full flex-none md:mx-0 {showsVideo && track.video
 						? 'aspect-video min-h-[200px] max-w-[min(100%,40rem)]'
 						: 'aspect-square min-h-[200px] max-w-[min(100%,24rem,44dvh)] min-w-[200px]'}"
 				>

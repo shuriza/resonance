@@ -1,4 +1,4 @@
-// Pembantu untuk lagu dari tiga sumber: YouTube Music, rilis musisi di server Nada, dan file lokal.
+// Pengenal, metadata, dan tautan lagu dari berbagai sumber.
 
 import { convertFileSrc } from '@tauri-apps/api/core';
 import { resolve } from '$app/paths';
@@ -12,6 +12,8 @@ export function trackKey(source: TrackSource): string {
 	switch (source.kind) {
 		case 'youtube':
 			return `yt:${source.videoId}`;
+		case 'audius':
+			return `audius:${source.trackId}`;
 		case 'remote':
 			return `nada:${source.trackId}`;
 		case 'local':
@@ -72,6 +74,11 @@ export const artistHref = (id: string) => resolve('/(app)/artis/[id]', { id });
 export const albumHref = (id: string) => resolve('/(app)/album/[id]', { id });
 export const playlistHref = (id: string) => resolve('/(app)/playlist/[id]', { id });
 export const trackHref = (videoId: string) => resolve('/(app)/lagu/[id]', { id: videoId });
+
+export function audiusHref(params?: { q: string } | { video: string }): string {
+	const route = resolve('/(app)/cari/audius');
+	return params ? `${route}?${new URLSearchParams(params)}` : route;
+}
 
 /** Halaman yang dibagikan untuk sebuah lagu, atau `null` untuk file lokal. */
 export function shareTarget(track: TrackRef): string | null {

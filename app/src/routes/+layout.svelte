@@ -50,8 +50,7 @@
 
 	let width = $state(innerWidth);
 	const bare = $derived(!page.route.id?.startsWith('/(app)'));
-	const usesYouTube = $derived(player.track?.source.kind === 'youtube');
-	const needsVideo = $derived(usesYouTube && (player.isPlaying || player.isBusy) && (bare || width < 768 || !ui.panelOpen));
+	const needsVideo = $derived(ui.showsYouTubeVideo && (player.isPlaying || player.isBusy) && (bare || width < 768 || !ui.panelOpen));
 
 	$effect(() => characters.applyAccent(settings.resolvedTheme));
 
@@ -61,6 +60,11 @@
 
 	$effect(() => {
 		if (player.ready) player.setQuality(settings.quality);
+	});
+
+	$effect(() => {
+		const audioOnly = settings.audioOnly;
+		if (player.ready && !isTauri) untrack(() => player.setAudioOnly(audioOnly));
 	});
 
 	$effect(() => {
@@ -81,9 +85,9 @@
 </svelte:head>
 
 {@render children()}
-{#if !settings.musicFocus || !usesYouTube}
+{#if ui.floatingPlayerAllowed}
 	<FloatingPlayer forced={needsVideo} canExpand={!bare} />
 {/if}
-<VideoStage canExpand={!bare} />
+<VideoStage inApp={!bare} />
 <PreviewDock />
 <Toasts />

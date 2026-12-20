@@ -13,6 +13,7 @@
 	import MediaCard from '#lib/components/MediaCard.svelte';
 	import MorePages from '#lib/components/MorePages.svelte';
 	import SearchBox from '#lib/components/SearchBox.svelte';
+	import SearchSources from '#lib/components/SearchSources.svelte';
 	import Shelf from '#lib/components/Shelf.svelte';
 	import State from '#lib/components/State.svelte';
 	import TrackList from '#lib/components/TrackList.svelte';
@@ -20,6 +21,7 @@
 	import { hasAccounts } from '#lib/features.ts';
 	import { i18n, t, type MessageKey } from '#lib/i18n/index.svelte.ts';
 	import { Pages } from '#lib/pages.svelte.ts';
+	import { isTauri } from '#lib/platform.ts';
 	import { Resource } from '#lib/resource.svelte.ts';
 	import { player } from '#lib/stores/player.svelte.ts';
 	import { searches } from '#lib/stores/searches.svelte.ts';
@@ -116,6 +118,9 @@
 
 <div class="mx-auto max-w-[88rem] px-5 pt-6 pb-12 sm:px-8">
 	<h1 class="sr-only">{t('nav.search')}</h1>
+	{#if !isTauri}
+		<div class="mb-4"><SearchSources source="youtube" {query} /></div>
+	{/if}
 	<SearchBox value={query} onSearch={(q) => open(q, filter)} />
 
 	{#if query}

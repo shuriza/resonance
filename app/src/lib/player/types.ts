@@ -30,6 +30,9 @@ export interface PlayerSnapshot {
 	queueLength: number;
 	/** Kode galat, diterjemahkan dengan `errorText`. */
 	error?: string | null;
+	/** Sumber yang benar-benar diputar saat metadata antreannya berasal dari katalog lain. */
+	playbackSource?: TrackSource['kind'];
+	playbackArtworkUrl?: string;
 }
 
 export interface ListenReport {
@@ -52,7 +55,7 @@ export interface PlayerBackend {
 	playNext(tracks: TrackRef[]): Promise<void>;
 	append(tracks: TrackRef[]): Promise<void>;
 	/** Sambung antrean dengan lagu serupa. */
-	extendRadio(tracks: TrackRef[]): Promise<void>;
+	extendRadio(tracks: TrackRef[]): Promise<number | void>;
 	/** Tambahkan sisa daftar `key` yang baru selesai dimuat; diabaikan bila daftar lain sudah diputar. */
 	extendContext(key: string, tracks: TrackRef[]): Promise<void>;
 	remove(uid: string): Promise<void>;
@@ -72,6 +75,7 @@ export interface PlayerBackend {
 	setRepeat(mode: RepeatMode): Promise<void>;
 	/** Kualitas untuk backend yang meminta URL stream sendiri (Tauri). */
 	setQuality(quality: string): void;
+	setAudioOnly?(on: boolean): Promise<void>;
 }
 
 export const EMPTY_SNAPSHOT: PlayerSnapshot = {

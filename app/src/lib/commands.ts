@@ -4,14 +4,14 @@ import { ApiError } from '#lib/api/client.ts';
 import { catalogApi } from '#lib/api/endpoints.ts';
 import type { MenuItem } from '#lib/components/Menu.svelte';
 import { errorText, t } from '#lib/i18n/index.svelte.ts';
+import { isTauri } from '#lib/platform.ts';
 import type { QueueContext, TrackRef } from '#lib/player/types.ts';
 import { collection, type SavedItem } from '#lib/stores/collection.svelte.ts';
 import { player } from '#lib/stores/player.svelte.ts';
 import { preview } from '#lib/stores/preview.svelte.ts';
-import { settings } from '#lib/stores/settings.svelte.ts';
 import { toasts } from '#lib/stores/toast.svelte.ts';
 import { ui } from '#lib/stores/ui.svelte.ts';
-import { albumHref, artistHref, fromNada, fromYouTube, shareTarget, videoIdOf } from '#lib/tracks.ts';
+import { albumHref, artistHref, audiusHref, fromNada, fromYouTube, shareTarget, videoIdOf } from '#lib/tracks.ts';
 import { ytApi, type YtPlaylistMore } from '#lib/yt/api.ts';
 
 const UUID = /^[0-9a-f]{8}-/i;
@@ -146,8 +146,10 @@ export function trackMenu(track: TrackRef, extra: MenuItem[] = []): MenuItem[] {
 		{ label: t(liked ? 'track.unlike' : 'track.like'), icon: liked ? 'heartFill' : 'heart', onSelect: () => void toggleLike(track) }
 	];
 	if (videoId) {
-		items.push('separator', { label: t('track.startRadio'), icon: 'radio', onSelect: () => playPage('radio', videoId) });
-		if (!settings.musicFocus) items.push({ label: t('track.preview'), icon: 'preview', onSelect: () => preview.start(track) });
+		items.push('separator');
+		if (!isTauri) items.push({ label: t('audius.findVersion'), icon: 'note', href: audiusHref({ video: videoId }) });
+		items.push({ label: t('track.startRadio'), icon: 'radio', onSelect: () => playPage('radio', videoId) });
+		if (ui.floatingPlayerAllowed) items.push({ label: t('track.preview'), icon: 'preview', onSelect: () => preview.start(track) });
 	}
 	const links: MenuItem[] = [];
 	if (track.albumId) links.push({ label: t('track.goToAlbum'), icon: 'disc', href: albumHref(track.albumId) });

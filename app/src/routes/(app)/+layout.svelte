@@ -10,11 +10,13 @@
 	import OptionsDialog from '#lib/components/player/OptionsDialog.svelte';
 	import PlayerBar from '#lib/components/player/PlayerBar.svelte';
 	import PlayerPanel from '#lib/components/player/PlayerPanel.svelte';
+	import VideoDock from '#lib/components/player/VideoDock.svelte';
 	import MobileNav from '#lib/components/shell/MobileNav.svelte';
 	import Sidebar from '#lib/components/shell/Sidebar.svelte';
 	import { t } from '#lib/i18n/index.svelte.ts';
 	import { onShortcut } from '#lib/shortcuts.ts';
 	import { characters } from '#lib/stores/characters.svelte.ts';
+	import { ui } from '#lib/stores/ui.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -23,6 +25,7 @@
 	const home = $derived(page.url.pathname === resolve('/(app)'));
 	let scrolled = $state(0);
 	const dim = $derived(Math.min(1, scrolled / 260));
+	const dockTrack = $derived(ui.dockTrack);
 
 	// Yang bergulir adalah <main>, bukan jendela, jadi SvelteKit tidak mengurusnya: halaman baru mulai
 	// dari atas, sedangkan tombol kembali memulihkan posisi sebelumnya.
@@ -66,8 +69,13 @@
 				{@render children()}
 			</main>
 		</div>
-		<PlayerPanel />
+		<PlayerPanel {dockTrack} />
 	</div>
+	{#if dockTrack}
+		<div class="flex shrink-0 justify-center border-t border-line bg-surface md:hidden">
+			<VideoDock track={dockTrack} class="max-w-[22.25rem]" />
+		</div>
+	{/if}
 	<PlayerBar />
 	<MobileNav />
 </div>

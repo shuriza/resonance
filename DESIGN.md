@@ -60,6 +60,8 @@ Aksen (emas bawaan, atau warna karakter aktif) dipakai di satu momen per layar: 
 - Desktop: rel navigasi kiri berkelompok (Dengarkan, Koleksi, Studio), konten di tengah, panel antrean bisa dibuka di kanan, bilah pemutar di bawah.
 - Tablet: rel menyempit jadi ikon dengan penanda aktif yang tetap terlihat.
 - Ponsel: navigasi bawah, pemutar mini di atasnya, layar Sedang Diputar penuh saat pemutar mini disentuh.
+- Dalam mode Fokus musik, video YouTube dan tab pemutar tampil di kolom kanan desktop. Tombol ringkas menyembunyikan isi tab, dan memilih tab membukanya kembali. Bingkai video tetap terpasang saat pengguna berpindah halaman.
+- Di browser ponsel, bilah musik memuat sampul dan kontrol. Video YouTube tampil di layar Sedang diputar, dan menutup layar menjeda lagu pada posisinya.
 - Halaman album dan playlist: sampul besar di kiri atas sebagai titik fokus, daftar lagu di bawahnya.
 
 ## Gerak (MOTION 2)

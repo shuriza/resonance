@@ -31,6 +31,12 @@
 		{/if}
 	</svelte:element>
 	<p class="truncate {size === 'sm' ? 'text-xs' : size === 'xl' ? 'mt-1' : 'text-sm'} {error ? 'text-danger' : 'text-dim'}" role={error ? 'alert' : undefined}>
-		{#if error}{error}{:else if track}<ArtistLinks {track} />{:else}{t('player.nothingHint')}{/if}
+		{#if error}
+			{error}
+		{:else if track}
+			{#if player.snapshot.playbackSource === 'audius' || track.source.kind === 'audius'}Audius · {/if}<ArtistLinks {track} />
+		{:else}
+			{t('player.nothingHint')}
+		{/if}
 	</p>
 </div>

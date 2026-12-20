@@ -6,7 +6,7 @@
 	import { errorText, t } from '#lib/i18n/index.svelte.ts';
 	import { player } from '#lib/stores/player.svelte.ts';
 	import { preview } from '#lib/stores/preview.svelte.ts';
-	import { settings } from '#lib/stores/settings.svelte.ts';
+	import { ui } from '#lib/stores/ui.svelte.ts';
 
 	// Cuplikan lagu lain. Bingkai YouTube-nya sendiri, jadi antrean dan posisi lagu utama tidak tersentuh.
 	const track = $derived(preview.track);
@@ -20,15 +20,15 @@
 	});
 
 	$effect(() => {
-		if (settings.musicFocus && track) untrack(() => preview.close());
+		if (!ui.floatingPlayerAllowed && track) untrack(() => preview.close());
 	});
 </script>
 
-{#if track && !settings.musicFocus}
+{#if track && ui.floatingPlayerAllowed}
 	<section
 		aria-label={t('preview.title')}
 		class="fixed right-4 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-[46] w-[17.5rem] border border-line-strong bg-surface md:bottom-[6.5rem]"
-		transition:fade={{ duration: settings.musicFocus ? 0 : ms(120) }}
+		transition:fade={{ duration: ui.floatingPlayerAllowed ? ms(120) : 0 }}
 	>
 		<div class="flex items-center gap-1 pl-3">
 			<p class="min-w-0 flex-1 truncate text-sm">

@@ -3,15 +3,17 @@
 	import Icon from '../Icon.svelte';
 	import Segmented from '../Segmented.svelte';
 	import Switch from '../Switch.svelte';
+	import PlayerMode from './PlayerMode.svelte';
 	import { playPage, share } from '#lib/commands.ts';
 	import { i18n, t } from '#lib/i18n/index.svelte.ts';
 	import { miniWindow } from '#lib/pip.svelte.ts';
+	import { isTauri } from '#lib/platform.ts';
 	import { RATES } from '#lib/player/youtube.ts';
 	import { player } from '#lib/stores/player.svelte.ts';
 	import { settings } from '#lib/stores/settings.svelte.ts';
 	import { sleep } from '#lib/stores/sleep.svelte.ts';
 	import { ui } from '#lib/stores/ui.svelte.ts';
-	import { shareTarget, videoIdOf } from '#lib/tracks.ts';
+	import { audiusHref, shareTarget, videoIdOf } from '#lib/tracks.ts';
 
 	const track = $derived(player.track);
 	const videoId = $derived(videoIdOf(track));
@@ -42,14 +44,19 @@
 <Dialog bind:open={ui.optionsOpen} title={t('player.options')}>
 	<div class="space-y-5">
 		<Segmented label={t('options.speed')} options={rates} value={player.snapshot.rate} onSelect={(rate) => player.setRate(rate)} />
-		<Switch
-			checked={settings.musicFocus}
-			label={t('settings.musicFocus')}
-			hint={t('settings.musicFocusHint')}
-			onChange={(on) => settings.setMusicFocus(on)}
-		/>
+		{#if !isTauri}
+			<PlayerMode />
+		{/if}
+		{#if !ui.videoInNowPlayingOnly && (isTauri || settings.playerMode === 'video')}
+			<Switch
+				checked={settings.musicFocus}
+				label={t('settings.musicFocus')}
+				hint={t('settings.musicFocusHint')}
+				onChange={(on) => settings.setMusicFocus(on)}
+			/>
+		{/if}
 
-		{#if videoId}
+		{#if player.usesYouTube}
 			<div>
 				<p class="label">{t('options.videoQuality')}</p>
 				<p class="hint">
@@ -97,7 +104,7 @@
 		</div>
 
 		<div class="flex flex-wrap gap-2 border-t border-line pt-4">
-			{#if !settings.musicFocus || track?.source.kind !== 'youtube'}
+			{#if ui.floatingPlayerAllowed}
 				<button
 					type="button"
 					class="btn"
@@ -108,7 +115,7 @@
 					<Icon name="float" size={18} />{t(ui.floating ? 'options.closeFloating' : 'options.floating')}
 				</button>
 			{/if}
-			{#if miniWindow.supported}
+			{#if miniWindow.supported && !ui.videoInNowPlayingOnly}
 				<button
 					type="button"
 					class="btn"
@@ -130,6 +137,11 @@
 				</button>
 			{/if}
 			{#if videoId}
+				{#if !isTauri}
+					<a class="btn" href={audiusHref({ video: videoId })} onclick={() => (ui.optionsOpen = false)}>
+						<Icon name="note" size={18} />{t('audius.findVersion')}
+					</a>
+				{/if}
 				<a class="btn" href="https://music.youtube.com/watch?v={videoId}" target="_blank" rel="noreferrer">
 					<Icon name="external" size={18} />{t('options.openYouTube')}
 				</a>

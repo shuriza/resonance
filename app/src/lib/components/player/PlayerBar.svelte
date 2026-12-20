@@ -14,7 +14,7 @@
 	import { ui } from '#lib/stores/ui.svelte.ts';
 
 	const track = $derived(player.track);
-	const wide = $derived(!!track?.video);
+	const wide = $derived(ui.showsYouTubeVideo && !!track?.video);
 	const running = $derived(player.isPlaying || player.isBusy);
 	const fill = $derived(player.snapshot.durationMs ? Math.min(100, (player.snapshot.positionMs / player.snapshot.durationMs) * 100) : 0);
 	const sleepLabel = $derived(
@@ -31,7 +31,7 @@
 		disabled={!track}
 		onclick={() => ui.openNowPlaying()}
 	>
-		<Artwork src={track?.artworkUrl} seed={track?.title ?? t('app.name')} size={wide ? 100 : height} {wide} {corner} />
+		<Artwork src={player.artworkUrl} seed={track?.title ?? t('app.name')} size={wide ? 100 : height} {wide} {corner} />
 	</button>
 {/snippet}
 
@@ -53,7 +53,10 @@
 				{#if player.snapshot.error}
 					<p class="truncate text-xs text-danger" role="alert">{errorText(player.snapshot.error)}</p>
 				{:else}
-					<p class="truncate text-xs text-dim">{track ? track.artist || t('common.unknownArtist') : t('player.nothingHint')}</p>
+					<p class="truncate text-xs text-dim">
+						{#if player.snapshot.playbackSource === 'audius'}Audius · {/if}
+						{track ? track.artist || t('common.unknownArtist') : t('player.nothingHint')}
+					</p>
 				{/if}
 			</div>
 			<button

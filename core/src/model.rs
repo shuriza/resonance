@@ -11,6 +11,8 @@ pub enum TrackSource {
     Local { path: String },
     /// Lagu YouTube Music, dibunyikan pemutar tersemat YouTube di sisi UI.
     Youtube { video_id: String },
+    /// Audio publik Audius, diputar lewat elemen audio browser.
+    Audius { track_id: String },
 }
 
 /// Satu artis pada sebuah lagu. `id` membuka halaman artisnya bila diketahui.
@@ -167,6 +169,10 @@ mod tests {
         assert_eq!(local, TrackSource::Local { path: "C:\\Musik\\a.flac".into() });
         let youtube = TrackSource::Youtube { video_id: "5F28ye50-Kc".into() };
         assert_eq!(serde_json::to_string(&youtube).unwrap(), r#"{"kind":"youtube","videoId":"5F28ye50-Kc"}"#);
+        let audius = TrackSource::Audius { track_id: "aBRzExr".into() };
+        let json = serde_json::to_string(&audius).unwrap();
+        assert_eq!(json, r#"{"kind":"audius","trackId":"aBRzExr"}"#);
+        assert_eq!(serde_json::from_str::<TrackSource>(&json).unwrap(), audius);
     }
 
     #[test]

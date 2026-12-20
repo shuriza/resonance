@@ -1,3 +1,4 @@
+import { isAudiusTrackId } from '#lib/audius.ts';
 import type { TrackRef } from '#lib/player/types.ts';
 import { Stored } from '#lib/stored.svelte.ts';
 import { collection, PLAYLIST_LIMIT, type LikedTrack, type LocalPlaylist, type SavedItem } from '#lib/stores/collection.svelte.ts';
@@ -26,6 +27,7 @@ function isTrack(value: unknown): value is TrackRef {
 	const { source } = value;
 	const sourceValid =
 		(source.kind === 'youtube' && isText(source.videoId) && /^[\w-]{11}$/.test(source.videoId)) ||
+		(source.kind === 'audius' && isAudiusTrackId(source.trackId)) ||
 		(source.kind === 'remote' && isText(source.trackId) && !!source.trackId) ||
 		(source.kind === 'local' && isText(source.path) && !!source.path);
 	return (

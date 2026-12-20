@@ -1,11 +1,12 @@
-// Pemutar untuk browser: antrean dari nada-core (WebAssembly), suara dari pemutar tersemat YouTube atau
-// HLS menurut sumber lagunya, dan kontrol media OS lewat Media Session API.
+// Antrean WebAssembly dan pemutar YouTube atau audio langsung, dengan kontrol Media Session.
 
 import initWasm, { Queue } from '#lib/wasm/nada-core/nada_core.js';
-import { kvGet, kvSet } from '#lib/storage.ts';
+import { ApiError } from '#lib/api/client.ts';
+import { searchAudiusVersion } from '#lib/audius.ts';
+import { kvGet, kvUpdate } from '#lib/storage.ts';
 import { deviceId } from '#lib/platform.ts';
 import { curve, type Deck, type DeckEvents } from './deck.ts';
-import { HlsDeck } from './hls.ts';
+import { AudioDeck } from './audio.ts';
 import { MediaControls } from './media-session.ts';
 import {
 	listenThreshold,
@@ -28,15 +29,20 @@ interface Saved {
 	positionMs: number;
 	volume: number;
 	rate?: number;
+	session?: { id: string; startedAt: number };
 }
 
-type DeckName = 'youtube' | 'hls';
+type DeckName = 'youtube' | 'audio';
 
 export class WebPlayer implements PlayerBackend {
 	readonly kind = 'web' as const;
 	#queue!: Queue;
-	#decks: Record<DeckName, Deck>;
+	#decks: { youtube: YouTubeDeck; audio: Deck };
 	#active: DeckName = 'youtube';
+	#audioOnly: boolean;
+	#playbackTrack: TrackRef | null = null;
+	#audiusLookup: AbortController | null = null;
+	#audiusMatches = new Map<string, TrackRef>();
 	#media: MediaControls;
 	/** Memberi tahu tab lain di browser ini bahwa tab ini mulai memutar. */
 	#tabs = typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel('nada.player');
@@ -54,6 +60,7 @@ export class WebPlayer implements PlayerBackend {
 	#startedAt = Date.now();
 	#savedRevision = -1;
 	#lastSave = 0;
+	#session: Saved['session'];
 	#stateCallbacks: ((s: PlayerSnapshot) => void)[] = [];
 	#queueCallbacks: ((q: QueueView) => void)[] = [];
 	#listenCallbacks: ((r: ListenReport) => void)[] = [];
@@ -62,10 +69,11 @@ export class WebPlayer implements PlayerBackend {
 	#view: QueueView | null = null;
 
 	/** `createYouTube` memasang bingkai YouTube di tempat yang disediakan UI. */
-	constructor(createYouTube: (events: DeckEvents) => YouTubeDeck) {
+	constructor(createYouTube: (events: DeckEvents) => YouTubeDeck, audioOnly: boolean) {
+		this.#audioOnly = audioOnly;
 		const youtube = createYouTube(this.#eventsFor('youtube'));
-		const hls = new HlsDeck(this.#eventsFor('hls'));
-		this.#decks = { youtube, hls };
+		const audio = new AudioDeck(this.#eventsFor('audio'));
+		this.#decks = { youtube, audio };
 		this.#media = new MediaControls({
 			play: () => void this.play(),
 			pause: () => void this.pause(),
@@ -74,7 +82,7 @@ export class WebPlayer implements PlayerBackend {
 			seek: (ms) => void this.seek(ms),
 			position: () => this.#position()
 		});
-		setTimeout(() => hls.prepare(), 1500);
+		setTimeout(() => audio.prepare(), 1500);
 	}
 
 	async init() {
@@ -87,6 +95,7 @@ export class WebPlayer implements PlayerBackend {
 				this.#resumeAt = saved.positionMs;
 				this.#volume = saved.volume;
 				this.#rate = saved.rate ?? 1;
+				this.#session = saved.session;
 			} catch {
 				// Snapshot rusak atau dari versi lama: mulai dengan antrean kosong.
 			}
@@ -104,9 +113,9 @@ export class WebPlayer implements PlayerBackend {
 			if (this.#wantPlay) void this.pause();
 		});
 		window.addEventListener('online', () => {
-			if (this.#status === 'error' && this.#error === 'network' && this.#wantPlay) void this.play();
+			if (this.#status === 'error' && this.#error === 'network' && this.#wantPlay) void this.#load(true, this.#resumeAt);
 		});
-		window.addEventListener('pagehide', () => this.#persist(true));
+		window.addEventListener('pagehide', () => this.#persist(this.#status === 'playing'));
 		this.#emit(true);
 	}
 
@@ -123,6 +132,15 @@ export class WebPlayer implements PlayerBackend {
 		// Dibaca dari pengaturan setiap kali lagu dimuat.
 	}
 
+	async setAudioOnly(on: boolean) {
+		if (this.#audioOnly === on) return;
+		const position = this.#position();
+		this.#audioOnly = on;
+		if (on) this.#decks.youtube.destroy();
+		if (this.#current()?.track.source.kind !== 'youtube' || (this.#needsLoad && this.#status === 'paused')) return;
+		await this.#load(this.#wantPlay && (on || !document.hidden), position);
+	}
+
 	async queueView() {
 		return this.#queueNow();
 	}
@@ -134,26 +152,27 @@ export class WebPlayer implements PlayerBackend {
 	async setQueue(tracks: TrackRef[], start: number, autoplay: boolean, context: QueueContext | null) {
 		this.#reportListen();
 		this.#queue.replace(tracks, start, context);
-		await this.#load(autoplay, 0);
+		await this.#load(autoplay, 0, true);
 	}
 
 	async playNext(tracks: TrackRef[]) {
 		const wasEmpty = this.#queue.length === 0;
 		this.#queue.playNext(tracks);
-		if (wasEmpty) await this.#load(true, 0);
+		if (wasEmpty && this.#queue.length) await this.#load(true, 0, true);
 		this.#emit(true);
 	}
 
 	async append(tracks: TrackRef[]) {
 		const wasEmpty = this.#queue.length === 0;
 		this.#queue.append(tracks);
-		if (wasEmpty) await this.#load(true, 0);
+		if (wasEmpty && this.#queue.length) await this.#load(true, 0, true);
 		this.#emit(true);
 	}
 
 	async extendRadio(tracks: TrackRef[]) {
-		this.#queue.extendRadio(tracks);
+		const added = this.#queue.extendRadio(tracks);
 		this.#emit(true);
+		return added;
 	}
 
 	async extendContext(key: string, tracks: TrackRef[]) {
@@ -179,20 +198,22 @@ export class WebPlayer implements PlayerBackend {
 
 	async jump(uid: string) {
 		this.#reportListen();
-		if (this.#queue.jumpTo(uid)) await this.#load(true, 0);
+		if (this.#queue.jumpTo(uid)) await this.#load(true, 0, true);
 	}
 
 	async play() {
+		if (!this.#current()) return;
 		this.#wantPlay = true;
-		if (this.#needsLoad || this.#status === 'error') return this.#load(true, this.#resumeAt);
-		this.#decks[this.#active].play();
+		if (this.#needsLoad || this.#status === 'error') return this.#load(true, this.#resumeAt, true);
+		this.#persist(true, { positionMs: this.#position() });
+		if (!this.#audiusLookup) this.#decks[this.#active].play();
 		if (this.#status === 'paused') this.#status = 'loading';
 		this.#emit(true);
 	}
 
 	async pause() {
 		this.#wantPlay = false;
-		this.#decks[this.#active].pause();
+		if (!this.#audiusLookup) this.#decks[this.#active].pause();
 		if (this.#status === 'loading' || this.#status === 'playing') this.#status = 'paused';
 		this.#emit(true);
 		this.#persist(true);
@@ -205,20 +226,20 @@ export class WebPlayer implements PlayerBackend {
 
 	async next() {
 		this.#reportListen();
-		await this.#apply(this.#queue.advance(true));
+		await this.#apply(this.#queue.advance(true), true);
 	}
 
 	async previous() {
 		const step = this.#queue.previous(this.#position());
 		if (step.action === 'restart') return this.seek(0);
 		this.#reportListen();
-		await this.#apply(step);
+		await this.#apply(step, true);
 	}
 
 	async seek(positionMs: number) {
 		const target = Math.max(0, positionMs);
 		this.#resumeAt = target;
-		if (!this.#needsLoad) this.#decks[this.#active].seek(target);
+		if (!this.#needsLoad && !this.#audiusLookup) this.#decks[this.#active].seek(target);
 		this.#emit(true);
 		this.#persist(true);
 	}
@@ -257,28 +278,35 @@ export class WebPlayer implements PlayerBackend {
 		return current === undefined ? undefined : items[current];
 	}
 
-	async #apply(step: { action: string; item?: QueueItem | null }) {
+	async #apply(step: { action: string; item?: QueueItem | null }, newSession = false) {
 		if (step.action === 'finished') {
+			this.#cancelLookup();
 			this.#decks[this.#active].stop();
+			this.#playbackTrack = null;
 			this.#needsLoad = true;
 			this.#wantPlay = false;
 			this.#resumeAt = 0;
 			this.#status = 'paused';
+			this.#error = null;
 			this.#media.show(this.#current());
 			this.#emit(true);
+			if (newSession && this.#current()) this.#persist(true, { positionMs: 0 });
 			return;
 		}
-		await this.#load(true, 0);
+		await this.#load(true, 0, newSession);
 	}
 
-	async #load(autoplay: boolean, startMs: number) {
+	async #load(autoplay: boolean, startMs: number, newSession = false) {
 		const item = this.#current();
+		this.#cancelLookup();
+		this.#playbackTrack = null;
 		this.#needsLoad = false;
 		this.#wantPlay = autoplay;
 		this.#error = null;
 		this.#resumeAt = startMs;
 		this.#startedAt = Date.now();
 		this.#listened = 0;
+		if (newSession) this.#persist(true, { positionMs: startMs });
 		this.#media.show(item);
 		if (!item) {
 			this.#decks[this.#active].stop();
@@ -286,18 +314,60 @@ export class WebPlayer implements PlayerBackend {
 			this.#emit(true);
 			return;
 		}
-		const wanted: DeckName = item.track.source.kind === 'youtube' ? 'youtube' : 'hls';
-		if (wanted !== this.#active) this.#decks[this.#active].stop();
-		this.#active = wanted;
+		const { track } = item;
+		if (!this.#audioOnly || track.source.kind !== 'youtube') return this.#start(track);
+		const { videoId } = track.source;
+		const cached = this.#audiusMatches.get(videoId);
+		if (cached) return this.#start(cached);
+
+		const lookup = new AbortController();
+		this.#audiusLookup = lookup;
+		this.#decks[this.#active].stop();
 		this.#status = autoplay ? 'loading' : 'paused';
 		this.#emit(true);
-		await this.#decks[wanted].load(item.track, startMs, autoplay);
+		let match: TrackRef | null;
+		try {
+			({ match } = await searchAudiusVersion(track, lookup.signal));
+		} catch (err) {
+			if (lookup !== this.#audiusLookup) return;
+			this.#lookupFailed(err instanceof ApiError ? err.code : 'audius_unavailable');
+			return;
+		}
+		if (lookup !== this.#audiusLookup) return;
+		if (!match) return this.#lookupFailed('audius_no_match');
+		this.#audiusLookup = null;
+		this.#audiusMatches.set(videoId, match);
+		await this.#start(match);
+	}
+
+	#cancelLookup() {
+		this.#audiusLookup?.abort();
+		this.#audiusLookup = null;
+	}
+
+	#lookupFailed(error: string) {
+		this.#audiusLookup = null;
+		this.#needsLoad = true;
+		this.#error = error;
+		this.#status = 'error';
+		this.#emit(true);
+	}
+
+	#start(track: TrackRef) {
+		const wanted: DeckName = track.source.kind === 'youtube' ? 'youtube' : 'audio';
+		if (wanted !== this.#active) this.#decks[this.#active].stop();
+		this.#active = wanted;
+		this.#playbackTrack = track;
+		this.#media.show(this.#current(), track.artworkUrl);
+		this.#status = this.#wantPlay ? 'loading' : 'paused';
+		this.#emit(true);
+		return this.#decks[wanted].load(track, this.#resumeAt, this.#wantPlay);
 	}
 
 	#eventsFor(name: DeckName): DeckEvents {
 		// Sumber yang tidak aktif bisa masih mengirim sisa kejadian setelah dihentikan.
 		const when = (action: () => void) => () => {
-			if (this.#active === name && !this.#needsLoad) action();
+			if (this.#active === name && !this.#needsLoad && !this.#audiusLookup) action();
 		};
 		const status = (next: PlaybackStatus) => {
 			this.#status = next;
@@ -305,7 +375,10 @@ export class WebPlayer implements PlayerBackend {
 		};
 		return {
 			playing: when(() => {
+				// Pengguna juga bisa menekan Putar langsung di pemutar YouTube.
+				if (name === 'youtube' && !this.#wantPlay) this.#persist(true, { positionMs: this.#position() });
 				this.#wantPlay = true;
+				this.#error = null;
 				this.#tabs?.postMessage('playing');
 				status('playing');
 			}),
@@ -326,7 +399,7 @@ export class WebPlayer implements PlayerBackend {
 				status('paused');
 			}),
 			error: (code) => {
-				if (this.#active !== name || this.#needsLoad) return;
+				if (this.#active !== name || this.#needsLoad || this.#audiusLookup) return;
 				this.#resumeAt = this.#position();
 				this.#needsLoad = true;
 				this.#error = code;
@@ -336,12 +409,12 @@ export class WebPlayer implements PlayerBackend {
 	}
 
 	#position(): number {
-		return this.#needsLoad ? this.#resumeAt : this.#decks[this.#active].positionMs;
+		return this.#needsLoad || this.#audiusLookup ? this.#resumeAt : this.#decks[this.#active].positionMs;
 	}
 
 	#duration(): number | null {
 		const stored = this.#current()?.track.durationMs ?? null;
-		return this.#needsLoad ? stored : (this.#decks[this.#active].durationMs ?? stored);
+		return this.#needsLoad || this.#audiusLookup ? stored : (this.#decks[this.#active].durationMs ?? stored);
 	}
 
 	#snapshot(): PlayerSnapshot {
@@ -357,7 +430,9 @@ export class WebPlayer implements PlayerBackend {
 			repeat: view.repeat,
 			queueRevision: view.revision,
 			queueLength: view.items.length,
-			error: this.#error
+			error: this.#error,
+			playbackSource: this.#playbackTrack?.source.kind,
+			playbackArtworkUrl: this.#playbackTrack?.artworkUrl
 		};
 	}
 
@@ -391,14 +466,32 @@ export class WebPlayer implements PlayerBackend {
 		this.#startedAt = Date.now();
 	}
 
-	#persist(force: boolean) {
+	#persist(force: boolean, newSession?: { positionMs: number }) {
 		const revision = this.#queue.revision();
 		// Berkala hanya selagi memutar, supaya tab yang diam tidak menimpa posisi milik tab yang dipakai.
 		const due = this.#status === 'playing' && Date.now() - this.#lastSave > 10_000;
 		if (!force && revision === this.#savedRevision && !due) return;
 		this.#savedRevision = revision;
 		this.#lastSave = Date.now();
-		const saved: Saved = { queue: this.#queue.toJson(), positionMs: this.#position(), volume: this.#volume, rate: this.#rate };
-		void kvSet('player', saved);
+		if (newSession) {
+			const startedAt = Math.max(performance.timeOrigin + performance.now(), (this.#session?.startedAt ?? 0) + 1);
+			this.#session = { id: crypto.randomUUID(), startedAt };
+		}
+		const saved: Saved = {
+			queue: this.#queue.toJson(),
+			positionMs: newSession?.positionMs ?? this.#position(),
+			volume: this.#volume,
+			rate: this.#rate,
+			session: this.#session
+		};
+		// Tab yang dijeda menyimpan keadaan terakhirnya. Periksa sesi dalam transaksi yang sama
+		// supaya penulisan itu tidak menimpa antrean tab yang baru mulai memutar.
+		void kvUpdate<Saved>('player', (latest) => {
+			const previous = latest?.session;
+			if (!latest || !previous) return saved;
+			const current = saved.session;
+			if (current && (current.id === previous.id || current.startedAt > previous.startedAt)) return saved;
+			return latest;
+		});
 	}
 }

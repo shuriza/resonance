@@ -30,17 +30,24 @@ export class MediaControls {
 			['seekbackward', () => actions.seek(Math.max(0, actions.position() - step))],
 			['seekforward', () => actions.seek(actions.position() + step)]
 		];
-		for (const [action, handler] of handlers) this.#session.setActionHandler(action, handler);
+		for (const [action, handler] of handlers) {
+			try {
+				this.#session.setActionHandler(action, handler);
+			} catch {
+				// Ketersediaan masing-masing tombol berbeda antarbrowser.
+			}
+		}
 		if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
 			this.#silence = new Audio(silence());
 			this.#silence.loop = true;
 		}
 	}
 
-	show(item: QueueItem | null | undefined) {
-		if (!this.#session || this.#shown === (item?.uid ?? null)) return;
-		this.#shown = item?.uid ?? null;
-		const src = imageSrc(item?.track.artworkUrl, 512);
+	show(item: QueueItem | null | undefined, artwork = item?.track.artworkUrl) {
+		const shown = item ? `${item.uid}:${artwork ?? ''}` : null;
+		if (!this.#session || this.#shown === shown) return;
+		this.#shown = shown;
+		const src = imageSrc(artwork, 512);
 		this.#session.metadata = item
 			? new MediaMetadata({
 					title: item.track.title,
@@ -51,12 +58,13 @@ export class MediaControls {
 			: null;
 	}
 
-	update({ status, current, positionMs, durationMs, rate }: PlayerSnapshot) {
+	update({ status, current, positionMs, durationMs, rate, playbackSource }: PlayerSnapshot) {
 		if (!this.#session) return;
 		const playing = status === 'playing';
-		if (this.#silence && current?.track.source.kind === 'youtube') {
-			if (playing && this.#silence.paused) void this.#silence.play().catch(() => undefined);
-			else if (!playing && !this.#silence.paused) this.#silence.pause();
+		if (this.#silence) {
+			const playSilence = playing && (playbackSource ?? current?.track.source.kind) === 'youtube';
+			if (playSilence && this.#silence.paused) void this.#silence.play().catch(() => undefined);
+			else if (!playSilence && !this.#silence.paused) this.#silence.pause();
 		}
 		this.#session.playbackState = playing ? 'playing' : current ? 'paused' : 'none';
 		if (!durationMs || positionMs > durationMs) return;

@@ -1,4 +1,5 @@
 export type ThemeChoice = 'dark' | 'light' | 'system';
+export type PlayerMode = 'video' | 'cover' | 'audius';
 /** Kualitas rilis di server Nada. Audio YouTube ditentukan YouTube sendiri. */
 export type Quality = 'auto' | 'low' | 'normal' | 'high';
 
@@ -29,6 +30,7 @@ class SettingsStore {
 	/** Sambung dengan lagu serupa setelah antrean habis. */
 	autoplay = $state(isOn('autoplay', true));
 	musicFocus = $state(isOn('musicFocus', false));
+	playerMode = $state(read<PlayerMode>('playerMode', ['video', 'cover', 'audius'], isOn('audioOnly', false) ? 'audius' : 'video'));
 	/** Lewati intro, sponsor, dan bagian tanpa musik menurut data SponsorBlock. */
 	skipSegments = $state(isOn('skipSegments', true));
 	/** Pintasan satu huruf bisa mengganggu pengguna input suara, jadi bisa dimatikan. */
@@ -37,6 +39,10 @@ class SettingsStore {
 	/** Tema yang benar-benar dipakai setelah pilihan "ikuti sistem" diselesaikan. */
 	resolvedTheme = $state<'dark' | 'light'>('dark');
 	#media: MediaQueryList | null = null;
+
+	get audioOnly() {
+		return this.playerMode === 'audius';
+	}
 
 	#save(key: string, value: string | boolean) {
 		localStorage.setItem(`nada.${key}`, typeof value === 'string' ? value : value ? '1' : '0');
@@ -66,6 +72,11 @@ class SettingsStore {
 	setMusicFocus(on: boolean) {
 		this.musicFocus = on;
 		this.#save('musicFocus', on);
+	}
+
+	setPlayerMode(mode: PlayerMode) {
+		this.playerMode = mode;
+		this.#save('playerMode', mode);
 	}
 
 	setSkipSegments(on: boolean) {
